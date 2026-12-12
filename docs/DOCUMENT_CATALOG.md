@@ -75,7 +75,7 @@ Esses identificadores e contagens não substituem os relatórios, evidências, l
 
 ## 4. Propostas que não podem ser promovidas a aprovadas
 
-- Reconciliação de lore Aethermoor v0.3, WritingBlock ID 68241: **PROPOSTA NÃO APROVADA**. Não substituir documentos aprovados nem tratar suas decisões como definitivas sem aprovação explícita.
+- [Reconciliação de lore Aethermoor v0.3](world/LORE_RECONCILIATION_PROPOSAL_v0_3.md), WritingBlock ID 68241: **PROPOSTA NÃO APROVADA**. Não substituir documentos aprovados nem tratar suas decisões como definitivas sem aprovação explícita.
 - Outras decisões propostas em conversas anteriores devem continuar marcadas como propostas até confirmação explícita.
 
 ## 5. Conteúdo canônico parcial recuperável
@@ -104,6 +104,8 @@ A sequência de fragmentos registrada é: Fogo (mapa 3), Natureza (mapa 4), Mem�
 6. Se o texto integral não estiver disponível, manter este catálogo como registro de ausência; não inventar o documento.
 
 ## 7. Estado da recuperação
+
+O adendo de reconciliação v0.3 foi recuperado integralmente em 12/12/2026 (WritingBlock 68241; commit `b9dc6ef3d73d8e5c419a6f5e4a0a7fd9307e5c0d`). É uma proposta distinta, não o Documento 03 v1.0.
 
 Nesta sessão, o contexto recuperável contém referências e resumos dos documentos, mas não os corpos integrais dos documentos 01–18 ou dos seis blocos. Portanto, este catálogo é um inventário de recuperação e não uma substituição dos documentos aprovados.
 
