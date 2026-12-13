@@ -16,7 +16,7 @@
 
 | Nº | Documento / versão | Estado conhecido | Conteúdo integral nesta consolidação |
 |---:|---|---|---|
-| 01 | Visão Geral e Identidade v1.0 | APROVADO | Não recuperado |
+| 01 | [Visão Geral e Identidade v1.0](PROJECT_VISION_AND_IDENTITY_v1_0.md) | APROVADO | Texto integral recuperado em 13/12/2026; commit `8543568f30aba9fec826b163b07a7e6f8b392f9d` |
 | 02 | Pesquisa Comparativa de Grand Fantasia v1.0-R | APROVADO — RECONSTRUÇÃO EDITORIAL; não é recuperação literal | Não recuperado |
 | 03 | [Mundo e Exploração v1.0](world/WORLD_AND_EXPLORATION_v1_0.md) | APROVADO | Texto integral recuperado em 13/12/2026; commit `fcf42dc75ed3e61d5f241576fab5995e038426d5` |
 | 04 | Requisitos | APROVADO — REFERÊNCIA PARCIAL | IDs e grupos de requisitos recuperáveis; corpo integral não recuperado |
