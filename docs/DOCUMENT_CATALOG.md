@@ -18,7 +18,7 @@
 |---:|---|---|---|
 | 01 | Visão Geral e Identidade v1.0 | APROVADO | Não recuperado |
 | 02 | Pesquisa Comparativa de Grand Fantasia v1.0-R | APROVADO — RECONSTRUÇÃO EDITORIAL; não é recuperação literal | Não recuperado |
-| 03 | Mundo e Exploração v1.0 | APROVADO | Não recuperado |
+| 03 | [Mundo e Exploração v1.0](world/WORLD_AND_EXPLORATION_v1_0.md) | APROVADO | Texto integral recuperado em 13/12/2026; commit `fcf42dc75ed3e61d5f241576fab5995e038426d5` |
 | 04 | Requisitos | APROVADO — REFERÊNCIA PARCIAL | IDs e grupos de requisitos recuperáveis; corpo integral não recuperado |
 | 05 | Não localizado | NÃO LOCALIZADO | Não recuperado |
 | 06 | Não localizado | NÃO LOCALIZADO | Não recuperado |
@@ -105,6 +105,6 @@ A sequência de fragmentos registrada é: Fogo (mapa 3), Natureza (mapa 4), Mem�
 
 ## 7. Estado da recuperação
 
-Nesta sessão, o contexto recuperável contém referências e resumos dos documentos, mas não os corpos integrais dos documentos 01–18 ou dos seis blocos. Portanto, este catálogo é um inventário de recuperação e não uma substituição dos documentos aprovados.
+O estado de recuperação de cada documento e bloco consta nas tabelas acima. Portanto, este catálogo é um inventário de recuperação e não uma substituição dos documentos aprovados.
 
 O pacote Foundation 0.1 é um artefato de código, não um documento de design, e não deve ser usado como prova de que os documentos de especificação foram incorporados integralmente.
