@@ -19,7 +19,7 @@
 | 01 | [Visão Geral e Identidade v1.0](PROJECT_VISION_AND_IDENTITY_v1_0.md) | APROVADO | Texto integral recuperado em 13/12/2026; commit `8543568f30aba9fec826b163b07a7e6f8b392f9d` |
 | 02 | [Pesquisa Comparativa de Grand Fantasia v1.0-R](research/GRAND_FANTASIA_COMPARATIVE_RESEARCH_v1_0_R.md) | APROVADO — RECONSTRUÇÃO EDITORIAL; não é recuperação literal | Texto da v1.0-R recuperado em 13/12/2026; v1.0 histórica não recuperada; commit `adc73c2a8adeebdf1a1d6d28f7ade6b01c932020` |
 | 03 | [Mundo e Exploração v1.0](world/WORLD_AND_EXPLORATION_v1_0.md) | APROVADO | Texto integral recuperado em 13/12/2026; commit `fcf42dc75ed3e61d5f241576fab5995e038426d5` |
-| 04 | Requisitos | APROVADO — REFERÊNCIA PARCIAL | IDs e grupos de requisitos recuperáveis; corpo integral não recuperado |
+| 04 | [Progressão, Níveis e Evolução do Personagem](design/CHARACTER_PROGRESSION_APPROVED_EXCERPTS.md) | APROVADO — EXCERTOS RECUPERADOS | Seção 3.1 e 158 diretrizes aprovadas; documento integral não recuperado; commit `70626803b980b3f5dea9ab18adbacb840cdac7fd` |
 | 05 | Não localizado | NÃO LOCALIZADO | Não recuperado |
 | 06 | Não localizado | NÃO LOCALIZADO | Não recuperado |
 | 07 | Não localizado | NÃO LOCALIZADO | Não recuperado |
