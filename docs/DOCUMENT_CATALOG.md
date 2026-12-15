@@ -16,10 +16,10 @@
 
 | Nº | Documento / versão | Estado conhecido | Conteúdo integral nesta consolidação |
 |---:|---|---|---|
-| 01 | Visão Geral e Identidade v1.0 | APROVADO | Não recuperado |
-| 02 | Pesquisa Comparativa de Grand Fantasia v1.0-R | APROVADO — RECONSTRUÇÃO EDITORIAL; não é recuperação literal | Não recuperado |
-| 03 | Mundo e Exploração v1.0 | APROVADO | Não recuperado |
-| 04 | Requisitos | APROVADO — REFERÊNCIA PARCIAL | IDs e grupos de requisitos recuperáveis; corpo integral não recuperado |
+| 01 | [Visão Geral e Identidade v1.0](PROJECT_VISION_AND_IDENTITY_v1_0.md) | APROVADO | Texto integral recuperado em 13/12/2026; commit `8543568f30aba9fec826b163b07a7e6f8b392f9d` |
+| 02 | [Pesquisa Comparativa de Grand Fantasia v1.0-R](research/GRAND_FANTASIA_COMPARATIVE_RESEARCH_v1_0_R.md) | APROVADO — RECONSTRUÇÃO EDITORIAL; não é recuperação literal | Texto da v1.0-R recuperado em 13/12/2026; v1.0 histórica não recuperada; commit `adc73c2a8adeebdf1a1d6d28f7ade6b01c932020` |
+| 03 | [Mundo e Exploração v1.0](world/WORLD_AND_EXPLORATION_v1_0.md) | APROVADO | Texto integral recuperado em 13/12/2026; commit `fcf42dc75ed3e61d5f241576fab5995e038426d5` |
+| 04 | [Progressão, Níveis e Evolução do Personagem](design/CHARACTER_PROGRESSION_APPROVED_EXCERPTS.md) | APROVADO — EXCERTOS RECUPERADOS | Seção 3.1 e 158 diretrizes aprovadas; documento integral não recuperado; commit `70626803b980b3f5dea9ab18adbacb840cdac7fd` |
 | 05 | Não localizado | NÃO LOCALIZADO | Não recuperado |
 | 06 | Não localizado | NÃO LOCALIZADO | Não recuperado |
 | 07 | Não localizado | NÃO LOCALIZADO | Não recuperado |
@@ -107,6 +107,6 @@ A sequência de fragmentos registrada é: Fogo (mapa 3), Natureza (mapa 4), Mem�
 
 O adendo de reconciliação v0.3 foi recuperado integralmente em 12/12/2026 (WritingBlock 68241; commit `b9dc6ef3d73d8e5c419a6f5e4a0a7fd9307e5c0d`). É uma proposta distinta, não o Documento 03 v1.0.
 
-Nesta sessão, o contexto recuperável contém referências e resumos dos documentos, mas não os corpos integrais dos documentos 01–18 ou dos seis blocos. Portanto, este catálogo é um inventário de recuperação e não uma substituição dos documentos aprovados.
+O estado de recuperação de cada documento e bloco consta nas tabelas acima. Portanto, este catálogo é um inventário de recuperação e não uma substituição dos documentos aprovados.
 
 O pacote Foundation 0.1 é um artefato de código, não um documento de design, e não deve ser usado como prova de que os documentos de especificação foram incorporados integralmente.
