@@ -75,7 +75,7 @@ Esses identificadores e contagens não substituem os relatórios, evidências, l
 
 ## 4. Propostas que não podem ser promovidas a aprovadas
 
-- Reconciliação de lore Aethermoor v0.3, WritingBlock ID 68241: **PROPOSTA NÃO APROVADA**. Não substituir documentos aprovados nem tratar suas decisões como definitivas sem aprovação explícita.
+- [Reconciliação de lore Aethermoor v0.3](world/LORE_RECONCILIATION_PROPOSAL_v0_3.md), WritingBlock ID 68241: **PROPOSTA NÃO APROVADA**. Não substituir documentos aprovados nem tratar suas decisões como definitivas sem aprovação explícita.
 - Outras decisões propostas em conversas anteriores devem continuar marcadas como propostas até confirmação explícita.
 
 ## 5. Conteúdo canônico parcial recuperável
@@ -104,6 +104,10 @@ A sequência de fragmentos registrada é: Fogo (mapa 3), Natureza (mapa 4), Mem�
 6. Se o texto integral não estiver disponível, manter este catálogo como registro de ausência; não inventar o documento.
 
 ## 7. Estado da recuperação
+
+O adendo de reconciliação v0.3 foi recuperado integralmente em 12/12/2026 (WritingBlock 68241; commit `b9dc6ef3d73d8e5c419a6f5e4a0a7fd9307e5c0d`). É uma proposta distinta, não o Documento 03 v1.0.
+
+O [adendo de reconciliação de lore v0.4](world/LORE_RECONCILIATION_APPROVED_v0_4.md) consolida as decisões LORE-01 a LORE-07 aprovadas em 15/12/2026, com as respectivas ressalvas; GIT-01 registra a aprovação do procedimento de resolução da PR #7, sem autorizar o merge final. É um novo adendo aprovado, não uma promoção integral do v0.3 nem uma substituição do Documento 03 v1.0.
 
 O estado de recuperação de cada documento e bloco consta nas tabelas acima. Portanto, este catálogo é um inventário de recuperação e não uma substituição dos documentos aprovados.
 
