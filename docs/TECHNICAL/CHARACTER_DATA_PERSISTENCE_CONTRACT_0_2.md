@@ -74,9 +74,11 @@ Campos iniciais candidatos para testes isolados: level inteiro positivo (1), xpI
 
 ## 4. HUB e slots (MP-04)
 
+O [contrato de identidade e slots v0.2](CHARACTER_IDENTITY_AND_SLOTS_0_2.md) detalha o índice por conta, as invariantes e as decisões confirmadas na PR #10.
+
 - Ao entrar, carregar e validar conta/bloqueio antes do HUB; apresentar slots ocupados, disponíveis ou bloqueados (níveis 25/80 visíveis). Controles utilizáveis por mouse/teclado, toque, tablet e gamepad; foco e confirmações acessíveis, sem depender de hover.
 - Criação: escolher slot vazio elegível → classe → apresentação masculina/feminina → confirmar → servidor valida/cria de forma atômica → HUB após confirmação persistente. Seleção: servidor revalida personagem e sessão → entrar no mundo. Não é obrigatório persistir a seleção da sessão. Personalização avançada não decidida.
-- Até 3 personagens por conta, slot 1 inicial, slot 2 a partir do nível 25 e slot 3 a partir do nível 80 do personagem. Se o personagem que abriu um slot é excluído enquanto nele existe outro personagem, esse slot ocupado continua válido; sem ocupante nem personagem elegível, o adicional é bloqueado. Não há direito permanente por nível atingido no passado. O v0.1 contém formulações divergentes sobre exclusão do próprio ocupante quando outro personagem ainda satisfaz o marco; a baseline candidata recalcula pelo estado atual e propõe slots independentes. Não tratar esse caso extremo como aprovação autônoma de DATA-09: explicitar/validar a interpretação antes de fixar o comportamento de produção.
+- Até 3 personagens por conta, slot 1 inicial, slot 2 a partir do nível 25 e slot 3 a partir do nível 80 do personagem. Se o personagem que liberou um adicional for excluído, o ocupante daquele slot permanece selecionável. O slot adicional vazio reabre imediatamente se outro personagem ativo da conta já atingiu o marco. O slot 3 pode ser ocupado com o slot 2 vazio. Sem ocupante ou personagem elegível, o adicional fica bloqueado. As decisões da PR #10 resolvem a divergência histórica da v0.1 sobre o recálculo.
 - Exclusão: selecionar personagem, apresentar uma única confirmação com identidade, perdas e efeitos de slots; o servidor verifica propriedade, existência, identidade estável, autorização da sessão e revisão/estado esperado. Depois da confirmação válida, remover o personagem do estado ativo imediatamente, sem espera de 24h, restauração ou desistência. Resolver ou impedir operações comerciais incompatíveis antes de aceitar a confirmação final. Se a resposta da gravação for incerta, reconciliar pelo identificador da operação, não relatar sucesso antes de confirmação. Recalcular disponibilidade na mesma operação; não reutilizar o ID. Excluir personagem e excluir dados pessoais da conta são operações distintas.
 
 ## 5. Arquitetura híbrida e integridade de operações (HP-03/04)
@@ -156,7 +158,7 @@ Escopo aprovado de elaboração em paralelo à recuperação direcionada, sem re
 ## 9. Pendências e critério de avanço
 
 - OPEN-001/002/003/004/005…: escopo jogável inicial e cap efetivo, tabela/curva de XP/recompensas, oficiais IDs e catálogos, fórmulas/valores/defaults de gameplay, habilidades/atributos, equipamento/inventário, Sprites/profissões, economia/missões, maestria e limites por domínio. Personalização adicional e mudança de família não aprovadas.
-- OPEN-015/016/017/018/019: contrato campo a campo/invariantes/migração de cada domínio antes de uso real; detalhe e verificação do protocolo de transações, política operacional de recuperação/backup/retenção/RTBF/publicação, medição de orçamento/perfil e parâmetros; textos integrais dos Docs 12/13 e confronto; esclarecer caso extremo de disponibilidade de slot descrito na seção 4.
+- OPEN-015/016/017/018/019: contrato campo a campo/invariantes/migração de cada domínio antes de uso real; detalhe e verificação do protocolo de transações, política operacional de recuperação/backup/retenção/RTBF/publicação, medição de orçamento/perfil e parâmetros; textos integrais dos Docs 12/13 e confronto.
 - Implementação incremental: (1) adaptador, envelope, validação, sessões, falhas, mocks/testes isolados; (2) HUB/identidade e slots, progressão quando contratada; (3) inventário/equipamentos; (4) economia/comércio somente após protocolo verificado; (5) demais domínios conforme escopo. Não exigir design definitivo de sistemas futuros para desenvolver interfaces/testes independentes. Não gravar dados reais nem liberar sistemas críticos antes do contrato particular, validação e critérios de aceitação pertinentes.
 
 ## 10. Matriz mínima de testes (a executar, não executada)
@@ -164,7 +166,7 @@ Escopo aprovado de elaboração em paralelo à recuperação direcionada, sem re
 | Grupo | Casos obrigatórios |
 |---|---|
 | Leitura e validação | inexistência vs erro; perfil corrompido, tipos/limites; versão futura; inicialização não confundir com READY; falha de carga sem perfil vazio |
-| Perfis/slots | nível 24/25/26 e 79/80/81 sintéticos; criação simultânea, limite 3, propriedade; excluir liberador com adicional vazio/ocupado; excluir ocupante com/sem outro elegível, esclarecer caso pendente; slot independente como caso candidato; exclusão imediata/resultado incerto; não reutilizar ID |
+| Perfis/slots | nível 24/25/26 e 79/80/81 sintéticos; criação simultânea, limite 3, propriedade; excluir liberador com adicional vazio/ocupado; reabrir após excluir o ocupante se outro personagem já cumprir o marco; permitir slot 3 com slot 2 vazio; exclusão imediata/resultado incerto; não reutilizar ID |
 | Progressão | personagem vs Sprite/profissão independentes, multi-level, migração sem perda, especializações preservadas, atributos/efeitos cliente inválidos e validação servidor |
 | Inventário/economia | identidade, origem/vínculo, propriedade, transferências inválidas, saldo não negativo, duplicação/retry e confirmação adequada |
 | Comércio | oferta alterada, confirmações, reservas, interrupção antes/depois da decisão; falha entre gravações, recuperação idempotente, reconexão, disputa com exclusão, conservação bens/moedas e histórico |

@@ -28,6 +28,7 @@ local modules = {
     ProjectConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("ProjectConfig")),
     MapRegistry = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MapRegistry")),
     PlayerLifecycleService = require(ServerScriptService:WaitForChild("Services"):WaitForChild("PlayerLifecycleService")),
+    PersistenceCharacterSlots = require(ServerScriptService:WaitForChild("Services"):WaitForChild("Persistence"):WaitForChild("CharacterSlots")),
     PersistenceEnvelope = require(ServerScriptService:WaitForChild("Services"):WaitForChild("Persistence"):WaitForChild("Envelope")),
     PersistenceUpdateAdapter = require(ServerScriptService:WaitForChild("Services"):WaitForChild("Persistence"):WaitForChild("UpdateAdapter")),
     PersistenceSessionService = require(ServerScriptService:WaitForChild("Services"):WaitForChild("Persistence"):WaitForChild("SessionService")),

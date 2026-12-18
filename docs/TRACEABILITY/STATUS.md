@@ -84,8 +84,13 @@ Nunca usar IMPLEMENTED como sinônimo de TESTED.
 
 ## 9. Fundação de persistência 0.2 — 18/12/2026 — PR #9
 
-- HP-03/HP-06/MP-01/02/03/05: núcleo isolado implementado na branch, não mesclado, verificado com fake UpdateAsync. [Registro técnico](../IMPLEMENTATION/PERSISTENCE_FOUNDATION_0_2.md).
+- HP-03/HP-06/MP-01/02/03/05: núcleo isolado integrado à main pela PR #9 e verificado com fake UpdateAsync. [Merge](https://github.com/foxcr4ft/GFRB/commit/11af6bc4e1f02374bf98df2f721735568e2aff61). [Registro técnico](../IMPLEMENTATION/PERSISTENCE_FOUNDATION_0_2.md).
 - TESTED (escopo **isolado**, commit `566918b62e6552b06059e8e99ec61b62e3d753d7`): [run 50326865220](https://github.com/foxcr4ft/GFRB/actions/runs/50326865220), 38/38 casos (28 novos + 10 anteriores), compilação Luau + build Rojo.
 - TESTED (Roblox Studio, escopo **isolado**, commit `7b3a999e3c92f2ebe3afe040ab3d977f1ac999f9`): 38/38 em 18/12/2026, com dados fictícios e armazenamento em memória. Integração com DataStore real, carga e multicliente permanecem pendentes. [Evidência da execução](../IMPLEMENTATION/PERSISTENCE_FOUNDATION_0_2.md#4-evidências-de-teste).
 - Etapa 2: IN_PROGRESS; nenhuma ligação ao bootstrap, acesso de produção ou uso de dados reais. Dados de gameplay, HUB/slots, transações distribuídas, migrações reais, teste de carga, integração descartável, shutdown coordenado e documentos 12/13 ainda pendentes conforme v0.2.
-- Nenhum merge executado nesta etapa. Seções anteriores descrevem estados históricos.
+- Validação final da PR #9 com 39/39 no [GitHub Actions](https://github.com/foxcr4ft/GFRB/actions/runs/50361466376/job/155364335734) e no [Roblox Studio](../IMPLEMENTATION/PERSISTENCE_FOUNDATION_0_2.md#regressão-de-recuperação-de-resposta-incerta), com dados fictícios.
+
+## 10. Identidade e slots de personagem — v0.2
+
+- IMPLEMENTED + TESTED (escopo isolado, PR #10) — HP-01/03/06 e MP-02/04 detalhados no [contrato de identidade e slots](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md). Inclui disponibilidade, confirmação de mudanças críticas e recuperação por ID de operação.
+- O slot adicional vazio reabre imediatamente se outro personagem ativo da conta já atingiu o marco. O slot 3 pode ser ocupado com o slot 2 vazio. Roblox Studio passou 56/56 com dados fictícios, incluindo o recibo indeterminado após troca de sessão. UI do HUB, ciclo de vida do jogador e integração de armazenamento permanecem pendentes.

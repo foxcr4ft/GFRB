@@ -62,14 +62,18 @@ function SessionService.new(adapter: any, envelope: any, options: any)
         return op
     end
 
-    local function owns(record: any, handle: any, epoch: number?, at: number): boolean
+    local function matchesSession(record: any, handle: any, epoch: number?): boolean
         local session = record.session
         return session.sessionToken == handle.token and session.jobId == jobId
             and (epoch == nil or session.lockEpoch == epoch)
-            and session.expiresAt ~= nil and session.expiresAt > at
     end
 
-    local function transform(handle: any, op: any, raw: any): (any?, string?)
+    local function owns(record: any, handle: any, epoch: number?, at: number): boolean
+        local expiresAt = record.session.expiresAt
+        return matchesSession(record, handle, epoch) and expiresAt ~= nil and expiresAt > at
+    end
+
+    local function transform(handle: any, op: any, raw: any, previousOutcomeUnknown: boolean?): (any?, string?, any?)
         -- Time is sampled again for safety if UpdateAsync's callback is delayed/replayed.
         -- Generated IDs, update timestamp, expiry target and snapshot are fixed per operation.
         local at = now()
@@ -86,6 +90,11 @@ function SessionService.new(adapter: any, envelope: any, options: any)
                 if owns(current, handle, nil, at) then return current, nil end
             elseif current.revision == op.expectedRevision + 1 and current.session.lockEpoch == op.expectedEpoch then
                 if op.kind == "CLOSE" and current.session.sessionToken == nil then return current, nil end
+                -- An exact critical write is already committed. Cancel the update and
+                -- return the observed record as proof, even if the lease has expired.
+                if op.receipt and matchesSession(current, handle, op.expectedEpoch) then
+                    return nil, nil, current
+                end
                 if op.kind ~= "CLOSE" and owns(current, handle, op.expectedEpoch, at) then return current, nil end
             end
             return nil, "LOCK_LOST"
@@ -109,6 +118,13 @@ function SessionService.new(adapter: any, envelope: any, options: any)
             -- Missing/corrupt data or a mismatched/expired lease cannot be repaired
             -- by overwriting it with a cached or default payload.
             if not current or not owns(current, handle, op.expectedEpoch, at) then
+                -- A later lease can replace the operation marker. If more than the
+                -- acquisition was recorded, the earlier ambiguous write may have committed.
+                if current and op.receipt and previousOutcomeUnknown
+                    and current.session.lockEpoch > op.expectedEpoch
+                    and current.revision > op.expectedRevision + 1 then
+                    return nil, "OUTCOME_INDETERMINATE"
+                end
                 return nil, "LOCK_LOST"
             end
             if current.revision ~= op.expectedRevision then return nil, "REVISION_CONFLICT" end
@@ -131,9 +147,15 @@ function SessionService.new(adapter: any, envelope: any, options: any)
     end
 
     local function fail(handle: any, reason: string): (boolean, string)
+        local receipt = if handle.pending then handle.pending.receipt else nil
+        local indeterminate = reason == "OUTCOME_INDETERMINATE"
+        if receipt then
+            receipt.state = if indeterminate then "INDETERMINATE" else "REJECTED"
+            receipt.reason = reason
+        end
         handle.pending = nil
         handle.lastError = reason
-        if reason == "LOCK_LOST" or reason == "REVISION_CONFLICT" or reason == "OP_EXPIRED" then
+        if indeterminate or reason == "LOCK_LOST" or reason == "REVISION_CONFLICT" or reason == "OP_EXPIRED" then
             handle.state = "LOCK_LOST"
         else
             handle.state = "FAILED"
@@ -166,15 +188,26 @@ function SessionService.new(adapter: any, envelope: any, options: any)
             handle.state = "CLOSED"
             return true, nil
         end
-        if not owns(record, handle, op.expectedEpoch, now()) then return fail(handle, "LOCK_LOST") end
+        local expiresAt = record.session.expiresAt
+        if not matchesSession(record, handle, op.expectedEpoch) or expiresAt == nil then
+            return fail(handle, "LOCK_LOST")
+        end
+        local remaining = expiresAt - now()
+        if remaining <= 0 and not op.receipt then return fail(handle, "LOCK_LOST") end
         handle.record = record
         handle.payload = envelope.checkedPayload(record.payload, handle.owner)
+        if op.receipt then op.receipt.state = "CONFIRMED" end
         handle.dirty = false
         handle.pending = nil
         handle.lastError = nil
         handle.retryNotBefore = nil
+        -- The committed write can be acknowledged after expiry without authorizing the session.
+        if remaining <= 0 then
+            handle.state = "LOCK_LOST"
+            return true, nil
+        end
         -- An acquisition or renewal too near expiry must not authorize gameplay.
-        handle.state = if record.session.expiresAt - now() <= margin then "DEGRADED" else "READY"
+        handle.state = if remaining <= margin then "DEGRADED" else "READY"
         if handle.closing then handle.state = "CLOSING" end
         schedule(handle, op.kind == "ACQUIRE")
         return true, nil
@@ -198,7 +231,7 @@ function SessionService.new(adapter: any, envelope: any, options: any)
                 -- A thrown adapter call can also leave a committed write unconfirmed.
                 op.outcomeUnknown = true
                 local response = adapter.update(handle.key, function(raw: any)
-                    return transform(handle, op, raw)
+                    return transform(handle, op, raw, previousOutcomeUnknown)
                 end)
                 if response.status == "CONFIRMED" then return confirm(handle, op, response.value) end
                 if response.status == "CANCELLED" then
@@ -287,20 +320,55 @@ function SessionService.new(adapter: any, envelope: any, options: any)
         return envelope.checkedCopy(handle.record, owner)
     end
 
+    local function checkedCandidate(handle: any, payload: any): (any?, string?)
+        local copy, reason = envelope.checkedPayload(payload, handle.owner)
+        if not copy then return nil, reason end
+        -- Include envelope overhead when validating a replacement payload.
+        local candidate = envelope.checkedCopy(handle.record, handle.owner)
+        candidate.payload = copy
+        local valid, why = envelope.validate(candidate, handle.owner)
+        if not valid then return nil, why end
+        return copy, nil
+    end
+
     function service.stagePayload(owner: number, payload: any): (boolean, string?)
         local handle = handles[owner]
         if not handle or not canStage(handle) then return false, "NOT_READY" end
-        local copy, reason = envelope.checkedPayload(payload, owner)
+        local copy, reason = checkedCandidate(handle, payload)
         if not copy then return false, reason end
-        -- Validate a complete candidate before buffering it, including envelope overhead.
-        local candidate = envelope.checkedCopy(handle.record, owner)
-        candidate.payload = copy
-        local valid, why = envelope.validate(candidate, owner)
-        if not valid then return false, why end
         handle.payload = copy
         handle.dirty = true
         handle.state = "SAVE_PENDING"
         return true, nil
+    end
+
+    -- Critical mutations have a private candidate and a receipt tied to one write.
+    -- Autosave and close can reconcile the same pending write through the normal path.
+    function service.commitPayload(owner: number, expectedRevision: number, payload: any): (any?, string?)
+        local handle = handles[owner]
+        if not handle or not canStage(handle) or handle.dirty then return nil, "NOT_READY" end
+        if handle.record.revision ~= expectedRevision then return nil, "REVISION_CONFLICT" end
+        local copy, reason = checkedCandidate(handle, payload)
+        if not copy then return nil, reason end
+
+        local operation = makeOperation(handle, "SAVE")
+        operation.snapshot = copy
+        local outcome: { state: string, reason: string? } = { state = "PENDING" }
+        operation.receipt = outcome
+        handle.pending = operation
+
+        local function status(): (string, string?)
+            if outcome.state == "PENDING" then return outcome.state, handle.lastError end
+            return outcome.state, outcome.reason
+        end
+
+        local function retry(): (string, string?)
+            if handle.pending == operation and shutdownDeadline == nil then execute(handle) end
+            return status()
+        end
+
+        execute(handle)
+        return table.freeze({ status = status, retry = retry }), nil
     end
 
     function service.save(owner: number): (boolean, string?)

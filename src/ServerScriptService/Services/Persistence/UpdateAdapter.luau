@@ -7,14 +7,16 @@ function UpdateAdapter.new(store: any, classifyError: ((any) -> boolean)?)
     assert(store ~= nil and type(store.UpdateAsync) == "function", "UpdateAsync adapter required")
     local adapter = {}
 
-    function adapter.update(key: string, transform: (any) -> (any?, string?)): any
+    function adapter.update(key: string, transform: (any) -> (any?, string?, any?)): any
         local cancellation: string? = nil
+        local observed: any? = nil
         local ok, result = pcall(function()
             return store:UpdateAsync(key, function(current: any, keyInfo: any)
-                local nextValue, reason = transform(current)
+                local nextValue, reason, confirmedRecord = transform(current)
                 -- The transform can be replayed by the implementation. Only the last
                 -- callback outcome is relevant; no external side effects in transform.
                 cancellation = reason
+                observed = if nextValue == nil then confirmedRecord else nil
                 if nextValue == nil then return nil end
                 -- Preserve existing metadata and associated IDs if supplied by the store.
                 -- Do not invent metadata or expose identifiers in logs.
@@ -36,6 +38,8 @@ function UpdateAdapter.new(store: any, classifyError: ((any) -> boolean)?)
             return { status = "UNKNOWN", reason = "REQUEST_FAILED" }
         end
         if result == nil then
+            -- The callback can prove a previous commit while cancelling this write.
+            if observed ~= nil then return { status = "CONFIRMED", value = observed } end
             return { status = "CANCELLED", reason = cancellation or "CANCELLED" }
         end
         return { status = "CONFIRMED", value = result }

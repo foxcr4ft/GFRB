@@ -99,3 +99,30 @@ A baseline é uma consolidação a partir do histórico disponível. Ela não af
 
 - O serviço mantém a operação pendente se uma tentativa anterior tiver resposta incerta e a tentativa seguinte for rejeitada antes de consultar o registro. Após o intervalo de recuperação, a reconciliação reutiliza o mesmo ID e confirma a aquisição já gravada sem avançar a revisão nem renovar a concessão.
 - Validação no Roblox Studio com dados fictícios. Antes da correção, o novo caso falhou como esperado. Após a correção, o console registrou `[SUMMARY] 39 run, 39 passed, 0 failed, 0.010s`. [Detalhes da regressão](PERSISTENCE_FOUNDATION_0_2.md#regressão-de-recuperação-de-resposta-incerta).
+
+## Identidade e slots de personagem v0.2 — 18/12/2026
+
+- [Contrato de identidade e slots](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md) documenta o agregado por conta, identidade estável, estados dos três slots e operações do HUB sob revisão e sessão válidas.
+- Registradas a divergência após excluir o ocupante adicional e a proposta de independência dos slots. Os critérios de aceitação cobrem esses casos com dados fictícios, sem fixar a política final.
+- Entrega documental. Nenhum código executável alterado e nenhuma execução nova em Studio ou CI alegada para esta etapa.
+
+### Implementação isolada da PR #10
+
+- Decisões confirmadas pelo usuário em 18/12/2026. O slot adicional vazio reabre imediatamente se outro personagem ativo da conta já atingiu o marco. O slot 3 pode ser ocupado com o slot 2 vazio.
+- Adicionados CharacterSlots e recibos para mudanças críticas via SessionService. Os runners Lune e Studio compartilham os novos casos.
+- Roblox Studio 0.751.0.7511598, servidor em Play de um place descartável (PlaceId e GameId 0), com 14 novos casos e dados fictícios. O console registrou `[SUMMARY] 53 run, 53 passed, 0 failed, 0.024s`. [Escopo da implementação](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md#6-interface-isolada-e-evidência).
+
+### Regressão de recibo tardio na PR #10
+
+- Uma confirmação tardia de uma mutação crítica pode concluir o recibo quando o ID da operação, a revisão, o token e o epoch correspondem à gravação. Se a concessão já expirou, a sessão fica em `LOCK_LOST`, sem liberar leitura ou novas mutações.
+- No Studio, o novo caso falhou antes da correção e passou depois. Suíte local com dados fictícios: `[SUMMARY] 54 run, 54 passed, 0 failed, 0.017s`. [Evidência e cenário](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md#confirmação-tardia-de-exclusão).
+
+### Reconciliação de exclusão após expiração na PR #10
+
+- Na reconciliação de uma mutação crítica, o adaptador cancela a atualização ao encontrar a gravação anterior com o mesmo ID de operação, revisão esperada, token e epoch. O recibo confirma o registro observado sem regravar. Se a concessão venceu, a sessão continua bloqueada em `LOCK_LOST`.
+- No Roblox Studio, o novo caso falhou antes da correção e passou depois. Suíte local com dados fictícios: `[SUMMARY] 55 run, 55 passed, 0 failed, 0.017s`. [Cenário e evidência](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md#resposta-perdida-e-reconciliação-após-expiração).
+
+### Recibo indeterminado após troca de sessão na PR #10
+
+- Se uma mutação crítica teve resposta incerta e outra sessão assumiu a conta, o recibo passa a `INDETERMINATE` quando a revisão posterior já não permite determinar se a operação anterior foi gravada. A sessão antiga fica em `LOCK_LOST`, e o recibo terminal não faz novas tentativas nem altera o registro atual.
+- No Studio, a regressão falhou antes da correção e passou depois. Suíte local com dados fictícios: `[SUMMARY] 56 run, 56 passed, 0 failed, 0.022s`. [Cenário e evidência](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md#resultado-indeterminado-após-troca-de-sessão).
