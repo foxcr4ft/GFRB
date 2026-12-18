@@ -93,4 +93,4 @@ Nunca usar IMPLEMENTED como sinônimo de TESTED.
 ## 10. Identidade e slots de personagem — v0.2
 
 - IMPLEMENTED + TESTED (escopo isolado, PR #10) — HP-01/03/06 e MP-02/04 detalhados no [contrato de identidade e slots](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md). Inclui disponibilidade, confirmação de mudanças críticas e recuperação por ID de operação.
-- O slot adicional vazio reabre imediatamente se outro personagem ativo da conta já atingiu o marco. O slot 3 pode ser ocupado com o slot 2 vazio. Roblox Studio passou 53/53 com dados fictícios. UI do HUB, ciclo de vida do jogador e integração de armazenamento permanecem pendentes.
+- O slot adicional vazio reabre imediatamente se outro personagem ativo da conta já atingiu o marco. O slot 3 pode ser ocupado com o slot 2 vazio. Roblox Studio passou 54/54 com dados fictícios, incluindo a regressão de confirmação tardia. UI do HUB, ciclo de vida do jogador e integração de armazenamento permanecem pendentes.

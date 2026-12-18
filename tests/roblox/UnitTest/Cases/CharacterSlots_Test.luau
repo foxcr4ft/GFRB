@@ -26,6 +26,11 @@ return function(t)
             end
             local candidate = callback(self.data[key])
             if candidate ~= nil then self.data[key] = candidate end
+            if self.after then
+                local hook = self.after
+                self.after = nil
+                hook()
+            end
             if mode == "after" then error("synthetic response lost") end
             return candidate
         end
@@ -308,6 +313,33 @@ return function(t)
         expect.equal(receipt.retry(), "CONFIRMED")
         expect.equal(f.hub.list(OWNER).slots[1].state, "AVAILABLE")
         expect.equal(f.hub.list(OWNER).revision, revision + 1)
+    end)
+
+    -- The receipt acknowledges an exact committed deletion even if its lease expired in transit.
+    t.test("late delete confirmation acknowledges the commit without reviving the session", function()
+        local f = fixture()
+        expect.truthy(f.session.open(OWNER))
+        setLevel(f, create(f, 1), 25)
+        local id = create(f, 2)
+        local revision = f.hub.previewDelete(OWNER, id).revision
+        f.store.after = function()
+            f.advance(181)
+        end
+
+        local receipt = f.hub.delete(OWNER, revision, id)
+        expect.equal(receipt.status(), "CONFIRMED")
+        expect.equal(f.session.getState(OWNER), "LOCK_LOST")
+        expect.falsy(f.hub.list(OWNER))
+        expect.falsy(f.session.save(OWNER))
+        expect.equal(f.store.data[KEY].revision, revision + 1)
+        expect.equal(f.store.data[KEY].payload.characters[id], nil)
+        local calls = f.store.calls
+        expect.equal(receipt.retry(), "CONFIRMED")
+        expect.equal(f.store.calls, calls)
+
+        local newSession, newHub = f.server("synthetic-server-b")
+        expect.truthy(newSession.open(OWNER))
+        expect.equal(newHub.list(OWNER).slots[2].state, "AVAILABLE")
     end)
 
     -- A different server can take over an expired lease without receiving the old candidate.

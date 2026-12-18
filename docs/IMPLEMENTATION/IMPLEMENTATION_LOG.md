@@ -111,3 +111,8 @@ A baseline é uma consolidação a partir do histórico disponível. Ela não af
 - Decisões confirmadas pelo usuário em 18/12/2026. O slot adicional vazio reabre imediatamente se outro personagem ativo da conta já atingiu o marco. O slot 3 pode ser ocupado com o slot 2 vazio.
 - Adicionados CharacterSlots e recibos para mudanças críticas via SessionService. Os runners Lune e Studio compartilham os novos casos.
 - Roblox Studio 0.751.0.7511598, servidor em Play de um place descartável (PlaceId e GameId 0), com 14 novos casos e dados fictícios. O console registrou `[SUMMARY] 53 run, 53 passed, 0 failed, 0.024s`. [Escopo da implementação](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md#6-interface-isolada-e-evidência).
+
+### Regressão de recibo tardio na PR #10
+
+- Uma confirmação tardia de uma mutação crítica pode concluir o recibo quando o ID da operação, a revisão, o token e o epoch correspondem à gravação. Se a concessão já expirou, a sessão fica em `LOCK_LOST`, sem liberar leitura ou novas mutações.
+- No Studio, o novo caso falhou antes da correção e passou depois. Suíte local com dados fictícios: `[SUMMARY] 54 run, 54 passed, 0 failed, 0.017s`. [Evidência e cenário](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md#confirmação-tardia-de-exclusão).

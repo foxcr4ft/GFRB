@@ -62,11 +62,15 @@ function SessionService.new(adapter: any, envelope: any, options: any)
         return op
     end
 
-    local function owns(record: any, handle: any, epoch: number?, at: number): boolean
+    local function matchesSession(record: any, handle: any, epoch: number?): boolean
         local session = record.session
         return session.sessionToken == handle.token and session.jobId == jobId
             and (epoch == nil or session.lockEpoch == epoch)
-            and session.expiresAt ~= nil and session.expiresAt > at
+    end
+
+    local function owns(record: any, handle: any, epoch: number?, at: number): boolean
+        local expiresAt = record.session.expiresAt
+        return matchesSession(record, handle, epoch) and expiresAt ~= nil and expiresAt > at
     end
 
     local function transform(handle: any, op: any, raw: any): (any?, string?)
@@ -171,7 +175,12 @@ function SessionService.new(adapter: any, envelope: any, options: any)
             handle.state = "CLOSED"
             return true, nil
         end
-        if not owns(record, handle, op.expectedEpoch, now()) then return fail(handle, "LOCK_LOST") end
+        local expiresAt = record.session.expiresAt
+        if not matchesSession(record, handle, op.expectedEpoch) or expiresAt == nil then
+            return fail(handle, "LOCK_LOST")
+        end
+        local remaining = expiresAt - now()
+        if remaining <= 0 and not op.receipt then return fail(handle, "LOCK_LOST") end
         handle.record = record
         handle.payload = envelope.checkedPayload(record.payload, handle.owner)
         if op.receipt then op.receipt.state = "CONFIRMED" end
@@ -179,8 +188,13 @@ function SessionService.new(adapter: any, envelope: any, options: any)
         handle.pending = nil
         handle.lastError = nil
         handle.retryNotBefore = nil
+        -- The committed write can be acknowledged after expiry without authorizing the session.
+        if remaining <= 0 then
+            handle.state = "LOCK_LOST"
+            return true, nil
+        end
         -- An acquisition or renewal too near expiry must not authorize gameplay.
-        handle.state = if record.session.expiresAt - now() <= margin then "DEGRADED" else "READY"
+        handle.state = if remaining <= margin then "DEGRADED" else "READY"
         if handle.closing then handle.state = "CLOSING" end
         schedule(handle, op.kind == "ACQUIRE")
         return true, nil

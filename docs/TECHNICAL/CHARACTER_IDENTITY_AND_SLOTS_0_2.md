@@ -67,3 +67,9 @@ Em 18/12/2026, o usuário confirmou as duas regras na conversa da PR #10.
 - `create` e `delete` recebem a revisão exibida e devolvem um recibo de `SessionService.commitPayload` quando a operação é aceita. `status()` indica `PENDING`, `CONFIRMED` ou `REJECTED`. `retry()` reconcilia a mesma operação e respeita a janela de recuperação. Tick e fechamento também podem reconciliar esse recibo. Mudanças já preparadas para autosave precisam ser confirmadas antes de uma mutação crítica.
 - Roblox Studio 0.751.0.7511598, servidor em Play de um place descartável (PlaceId e GameId 0), com 14 novos casos e dados fictícios. O console registrou `[SUMMARY] 53 run, 53 passed, 0 failed, 0.024s`. O Bootstrap estava ausente e o runner automático desativado. O runner foi invocado no servidor.
 - A UI do HUB, o vínculo ao ciclo de vida do jogador, o catálogo oficial, as migrações e a validação de integração em DEV são entregas posteriores.
+
+### Confirmação tardia de exclusão
+
+Uma confirmação tardia de uma mutação crítica pode concluir o recibo quando o ID da operação, a revisão, o token e o epoch correspondem à gravação. Se a concessão já expirou, a sessão fica em `LOCK_LOST`, sem liberar leitura ou novas mutações.
+
+O teste atrasou a resposta do armazenamento em memória até a expiração da sessão, depois de gravar a exclusão. Antes da correção, o recibo retornou `REJECTED` (53 aprovados e 1 falha). Depois, retornou `CONFIRMED`, a sessão antiga permaneceu bloqueada e uma nova sessão mostrou o slot adicional disponível. Roblox Studio 0.751.0.7511598, no servidor de um place local e com dados fictícios, registrou `[SUMMARY] 54 run, 54 passed, 0 failed, 0.017s`.
