@@ -73,3 +73,9 @@ Em 18/12/2026, o usuário confirmou as duas regras na conversa da PR #10.
 Uma confirmação tardia de uma mutação crítica pode concluir o recibo quando o ID da operação, a revisão, o token e o epoch correspondem à gravação. Se a concessão já expirou, a sessão fica em `LOCK_LOST`, sem liberar leitura ou novas mutações.
 
 O teste atrasou a resposta do armazenamento em memória até a expiração da sessão, depois de gravar a exclusão. Antes da correção, o recibo retornou `REJECTED` (53 aprovados e 1 falha). Depois, retornou `CONFIRMED`, a sessão antiga permaneceu bloqueada e uma nova sessão mostrou o slot adicional disponível. Roblox Studio 0.751.0.7511598, no servidor de um place local e com dados fictícios, registrou `[SUMMARY] 54 run, 54 passed, 0 failed, 0.017s`.
+
+### Resposta perdida e reconciliação após expiração
+
+Na reconciliação de uma mutação crítica, o adaptador cancela a atualização ao encontrar a gravação anterior com o mesmo ID de operação, revisão esperada, token e epoch. O recibo confirma o registro observado sem regravar. Se a concessão venceu, a sessão continua bloqueada em `LOCK_LOST`.
+
+A regressão gravou a exclusão em memória, perdeu a resposta, avançou o relógio fictício além da concessão e tentou reconciliar. Antes da correção, o recibo retornou `REJECTED` (54 aprovações e 1 falha). Após a correção, retornou `CONFIRMED`, o contador de gravações e a revisão ficaram iguais e a sessão antiga continuou bloqueada. O Roblox Studio 0.751.0.7511598 registrou `[SUMMARY] 55 run, 55 passed, 0 failed, 0.017s` no servidor em Play do place local, com dados exclusivamente fictícios.

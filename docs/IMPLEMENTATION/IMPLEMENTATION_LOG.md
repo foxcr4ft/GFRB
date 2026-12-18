@@ -116,3 +116,8 @@ A baseline é uma consolidação a partir do histórico disponível. Ela não af
 
 - Uma confirmação tardia de uma mutação crítica pode concluir o recibo quando o ID da operação, a revisão, o token e o epoch correspondem à gravação. Se a concessão já expirou, a sessão fica em `LOCK_LOST`, sem liberar leitura ou novas mutações.
 - No Studio, o novo caso falhou antes da correção e passou depois. Suíte local com dados fictícios: `[SUMMARY] 54 run, 54 passed, 0 failed, 0.017s`. [Evidência e cenário](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md#confirmação-tardia-de-exclusão).
+
+### Reconciliação de exclusão após expiração na PR #10
+
+- Na reconciliação de uma mutação crítica, o adaptador cancela a atualização ao encontrar a gravação anterior com o mesmo ID de operação, revisão esperada, token e epoch. O recibo confirma o registro observado sem regravar. Se a concessão venceu, a sessão continua bloqueada em `LOCK_LOST`.
+- No Roblox Studio, o novo caso falhou antes da correção e passou depois. Suíte local com dados fictícios: `[SUMMARY] 55 run, 55 passed, 0 failed, 0.017s`. [Cenário e evidência](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md#resposta-perdida-e-reconciliação-após-expiração).

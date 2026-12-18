@@ -73,7 +73,7 @@ function SessionService.new(adapter: any, envelope: any, options: any)
         return matchesSession(record, handle, epoch) and expiresAt ~= nil and expiresAt > at
     end
 
-    local function transform(handle: any, op: any, raw: any): (any?, string?)
+    local function transform(handle: any, op: any, raw: any): (any?, string?, any?)
         -- Time is sampled again for safety if UpdateAsync's callback is delayed/replayed.
         -- Generated IDs, update timestamp, expiry target and snapshot are fixed per operation.
         local at = now()
@@ -90,6 +90,11 @@ function SessionService.new(adapter: any, envelope: any, options: any)
                 if owns(current, handle, nil, at) then return current, nil end
             elseif current.revision == op.expectedRevision + 1 and current.session.lockEpoch == op.expectedEpoch then
                 if op.kind == "CLOSE" and current.session.sessionToken == nil then return current, nil end
+                -- An exact critical write is already committed. Cancel the update and
+                -- return the observed record as proof, even if the lease has expired.
+                if op.receipt and matchesSession(current, handle, op.expectedEpoch) then
+                    return nil, nil, current
+                end
                 if op.kind ~= "CLOSE" and owns(current, handle, op.expectedEpoch, at) then return current, nil end
             end
             return nil, "LOCK_LOST"

@@ -14,7 +14,7 @@ return function(t)
 
     local function fixture()
         local clock, sequence, characterSequence = 1000, 0, 0
-        local store = { data = {}, faults = {}, calls = 0, budget = true }
+        local store = { data = {}, faults = {}, calls = 0, writes = 0, budget = true }
         function store:UpdateAsync(key, callback)
             self.calls += 1
             local mode = table.remove(self.faults, 1)
@@ -25,7 +25,10 @@ return function(t)
                 hook()
             end
             local candidate = callback(self.data[key])
-            if candidate ~= nil then self.data[key] = candidate end
+            if candidate ~= nil then
+                self.data[key] = candidate
+                self.writes += 1
+            end
             if self.after then
                 local hook = self.after
                 self.after = nil
@@ -336,6 +339,36 @@ return function(t)
         local calls = f.store.calls
         expect.equal(receipt.retry(), "CONFIRMED")
         expect.equal(f.store.calls, calls)
+
+        local newSession, newHub = f.server("synthetic-server-b")
+        expect.truthy(newSession.open(OWNER))
+        expect.equal(newHub.list(OWNER).slots[2].state, "AVAILABLE")
+    end)
+
+    -- Replay can acknowledge a committed delete after expiry without rewriting the record.
+    t.test("lost delete response reconciles after lease expiry without another write", function()
+        local f = fixture()
+        expect.truthy(f.session.open(OWNER))
+        setLevel(f, create(f, 1), 25)
+        local id = create(f, 2)
+        local revision = f.hub.previewDelete(OWNER, id).revision
+        f.store.faults = { "after", "before", "before", "before", "before" }
+
+        local receipt = f.hub.delete(OWNER, revision, id)
+        expect.equal(receipt.status(), "PENDING")
+        local committed = f.store.data[KEY]
+        expect.equal(committed.revision, revision + 1)
+        expect.equal(committed.payload.characters[id], nil)
+        local calls, writes = f.store.calls, f.store.writes
+        f.advance(181)
+
+        expect.equal(receipt.retry(), "CONFIRMED")
+        expect.equal(f.store.calls, calls + 1)
+        expect.equal(f.store.writes, writes)
+        expect.equal(f.store.data[KEY], committed)
+        expect.equal(f.session.getState(OWNER), "LOCK_LOST")
+        expect.falsy(f.hub.list(OWNER))
+        expect.falsy(f.session.save(OWNER))
 
         local newSession, newHub = f.server("synthetic-server-b")
         expect.truthy(newSession.open(OWNER))
