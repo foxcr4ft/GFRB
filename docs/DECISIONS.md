@@ -80,3 +80,23 @@ Documentos 05–09 e 14: existem referências históricas, mas a versão integra
 ## E. Regra de atualização
 
 Toda decisão nova deve registrar: ID, data, descrição, origem, estado, documentos afetados, impacto no código e eventual aprovação do usuário. Uma proposta não muda para APROVADO sem confirmação explícita.
+
+## F. Persistência — decisões HP/MP (18/12/2026)
+
+Origem: aprovações individuais expressas do usuário na conversa de revisão da PR #5, seguidas de autorização de commit/merge. Registro detalhado, impacto, fontes, parâmetros iniciais e pendências: [Contrato de Persistência v0.2](TECHNICAL/CHARACTER_DATA_PERSISTENCE_CONTRACT_0_2.md). Documentos afetados: contrato v0.2, roadmap, rastreabilidade, log, README; propostas 0.1 históricas. Impacto no código: diretrizes para desenvolvimento incremental; nenhum código alterado ou testado nesta entrega.
+
+| ID | Decisão | Estado |
+|---|---|---|
+| HP-01 | XP segmentado configurável; nível 65 como referência territorial, cap inicial condicionado, slots 25/80 preservados | APROVADO |
+| HP-02 | Cinco famílias, especializações independentes; catálogo candidato, nomes/balanceamento a refinar | APROVADO |
+| HP-03 | Persistência híbrida; registro agregado por conta e sistemas coletivos separados; domínios modulares | APROVADO |
+| HP-04 | Transações persistentes, reservas, confirmação bilateral, recuperação idempotente e proteção contra duplicação | APROVADO |
+| HP-05 | Elaborar adendos 12/13 sem substituir originais; recuperação dirigida permanece | APROVADO |
+| HP-06 | Recuperação segura, minimização, retenção limitada e exclusão | APROVADO |
+| MP-01 | Autosave híbrido 60 s ±10 s, distribuição inicial e operações críticas prioritárias | APROVADO — parâmetros iniciais |
+| MP-02 | Sessão única, lease 180 s, renovação ~60 s, margem 30 s, fencing | APROVADO — parâmetros iniciais |
+| MP-03 | Até 5 tentativas progressivas, encerramento interno até 25 s | APROVADO — parâmetros iniciais |
+| MP-04 | HUB multiplataforma: criar, selecionar e excluir imediatamente após confirmação válida | APROVADO |
+| MP-05 | Indisponibilidade segura, esperar inicialmente 30 s, preservar perfis e bloquear mutações inseguras | APROVADO — parâmetros iniciais |
+
+As pendências OPEN-001…019 continuam conforme seu escopo, com OPEN-015/016 parcialmente especificadas. Não são aprovados por inferência os valores ilustrativos de XP, nomes/IDs finais, cap efetivo, schema completo, retenção definitiva, regras de gameplay ou lista DATA-01…12 em bloco. Nenhuma implementação/teste é declarada. As aprovações históricas dos Documentos 12/13 são preservadas, sem recuperação integral.
