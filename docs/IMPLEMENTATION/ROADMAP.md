@@ -1,7 +1,7 @@
 # Roadmap de Implementação — Aethermoor
 
-**Versão:** 1.1  
-**Estado:** Plano de execução atualizado após integração da Foundation 0.1 e dos pacotes documentais.
+**Versão:** 1.2  
+**Estado:** Plano de execução atualizado após as aprovações de persistência HP/MP (18/12/2026).
 
 ## Princípios
 
@@ -11,7 +11,7 @@
 - Não codificar fórmulas ausentes por suposição.
 - Registrar cada entrega e teste no repositório.
 - Não declarar testes aprovados sem execução verificável.
-- Nenhuma PR é mesclada por agente; merge reservado ao usuário.
+- Merge de PR exige autorização explícita do usuário; nenhuma autorização implícita ou geral.
 
 ## Etapas
 
@@ -19,7 +19,7 @@
 |---|---|---|
 | 0 | Repositório, documentação-base e estrutura de projeto | IMPLEMENTED — PRs documentais #3 e #4 integradas |
 | 1 | Fundação Roblox: bootstraps, configuração, serviços e registro de mapas | IMPLEMENTED + TESTED — PR #2 integrada; 10/10 testes Luau, CI e build Rojo aprovados; validação Studio registrada |
-| 2 | Contrato de dados do personagem e persistência | SPEC IN PROGRESS — contrato 0.1 + baseline técnica complementar documentados como propostas; pendente aprovação e decisões de produto/documentos originais; DataStore não implementado |
+| 2 | Contrato de dados do personagem e persistência | SPEC IN PROGRESS — baseline v0.2 com 11 decisões HP/MP aprovadas; especificação/validação incremental; DataStore não implementado nem testado |
 | 3 | Personagem, progressão, classes e atributos | BLOCKED por regras/formulas aprovadas |
 | 4 | Combate, habilidades, inimigos e chefes | BLOCKED por especificação de combate |
 | 5 | Inventário, itens e equipamentos | BLOCKED por contratos e regras |
@@ -43,20 +43,19 @@ Evidências registradas:
 
 A integração da Foundation não significa que persistência ou dados de personagem estejam implementados.
 
-## Etapa 2 — próxima entrega
+## Etapa 2 — contrato v0.2 (PR #5)
 
-A etapa 2 é contract-first. Antes de DataStore, concluir e aprovar:
-1. Modelo de perfil para até três personagens por conta: um slot inicial; slots 2 e 3 liberados nos níveis 25 e 80, mantendo-se disponíveis enquanto houver personagem criado em cada slot; se o próprio ocupante for excluído, o slot volta a ficar bloqueado imediatamente até novo marco de nível; opções masculina/feminina por classe, HUB de criação/seleção/exclusão e exclusão permanente imediata após confirmação.
-2. Domínios persistentes do MVP e campos fornecidos por especificações aprovadas.
-3. Envelope versionado, revisão, validação e limites.
-4. Carregamento, salvamento e estados de disponibilidade.
-5. Concorrência e concessão de sessão.
-6. Falhas, retries, encerramento e recuperação.
-7. Migrações, compatibilidade e rollback.
-8. Testes automatizados e de integração.
+As decisões HP-01…HP-06 e MP-01…MP-05 foram aprovadas individualmente pelo usuário em 18/12/2026. O [Contrato de Persistência v0.2](../TECHNICAL/CHARACTER_DATA_PERSISTENCE_CONTRACT_0_2.md) consolida seu escopo, parâmetros operacionais iniciais, requisitos EXP-06/ATTR-08/INV-12/TRADE-11 e critérios de testes. O contrato 0.1 e a baseline complementar 0.1 são propostas históricas.
 
-A proposta técnica 0.1 em `docs/TECHNICAL/CHARACTER_DATA_PERSISTENCE_CONTRACT_0_1.md` e a [Baseline Técnica Complementar 0.1](../TECHNICAL/CHARACTER_DATA_PERSISTENCE_TECHNICAL_BASELINE_0_1.md) documentam as regras aprovadas de personagens/slots/exclusão e uma arquitetura técnica candidata: registro agregado por conta, chave derivada no servidor, UpdateAsync, bloqueio de sessão, payload mínimo candidato, salvamento, migração, falhas, limites e testes. Ambos os textos continuam PROPOSTAS NÃO APROVADAS. Permanecem pendentes o fluxo detalhado do HUB, personalização visual adicional, catálogo oficial de classes/semântica de nível, aprovação dos domínios persistentes do MVP, UX de indisponibilidade, política de privacidade/retenção e confronto com os textos integrais dos Documentos 12 e 13. DataStore não está implementado e esta PR não autoriza gravar dados reais.
+Ordem incremental:
+1. Fundação: adaptador/mocks isolados, validação, envelope, lease/epoch, filas, erros, migrações e salvamento.
+2. HUB, identidade e slots; um inicial e adicionais nos níveis 25/80, regras de existência/exclusão, opções masculina/feminina. Casos extremos de slot pendentes conforme v0.2.
+3. Progressão por curva segmentada, classes/especializações, atributos, inventário/equipamentos conforme seus contratos; referência territorial 65, não cap definitivo.
+4. Economia e comércio: transações persistentes com reserva, decisão durável e recuperação idempotente; ativar somente após validar protocolo entre contas.
+5. Demais domínios conforme escopo do MVP, preservando evolução independente dos Sprites e profissões, IDs territoriais e multiplataforma.
+
+Pendências reais: campos/limites/defaults e migrações por domínio, catálogo/curva XP/nível máximo efetivo, personalização adicional, especificação de transações e testes, parâmetros operacionais calibrados, privacidade/retenção/publicação e textos integrais dos Documentos 12/13 (adendos autorizados, não substituição).
 
 ## Regra de avanço
 
-Não avançar para implementação persistente enquanto o contrato não estiver aprovado e os domínios de gameplay não tiverem fonte confiável. É permitido desenvolver adaptadores e testes isolados sem gravar dados reais, desde que não fixem um esquema ou comportamento de produto ainda pendente.
+A aprovação das direções HP e MP e o merge documental não equivalem a implementação, teste, validação de produção ou aprovação de todo o conteúdo de gameplay. São permitidos adaptadores e testes isolados de contratos definidos, sem gravar dados reais nem fixar comportamentos pendentes. A implementação persistente de cada domínio exige fonte, invariantes e critérios pertinentes resolvidos.
