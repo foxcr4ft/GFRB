@@ -4,12 +4,12 @@
 **PR:** [#9 — feat: isolated persistence foundation v0.2](https://github.com/foxcr4ft/GFRB/pull/9)  
 **Branch:** `implementation/persistence-foundation-0.2`  
 **Base:** `2def683fc3cb938594f70728708e92223a0e2fd4` (PR #5 mesclada)  
-**Estado:** código implementado na branch e testes isolados executados/aprovados no commit `566918b62e6552b06059e8e99ec61b62e3d753d7`; NÃO MESCLADO, integração real não realizada.  
+**Estado:** código implementado na branch e suíte isolada aprovada no GitHub Actions e no Roblox Studio. PR #9 aberta para revisão. Integração com o DataStore real pendente.  
 **Contrato:** [v0.2](../TECHNICAL/CHARACTER_DATA_PERSISTENCE_CONTRACT_0_2.md) — HP-03/HP-06 e MP-01/MP-02/MP-03/MP-05; não promove outras pendências a aprovadas.
 
 ## 1. Escopo e isolamento
 
-O núcleo é um conjunto de ModuleScripts server-only com dependências explícitas. Nenhum código em Bootstrap, PlayerLifecycleService, cliente, RemoteEvent, configurações de loja ou dados reais foi alterado. Não chama `game:GetService("DataStoreService")`, `GetDataStore`, nem habilita acesso a API do Studio. O armazenamento de teste é exclusivamente em memória; identificadores, relógio, servidor, perfil e schema de personagem usados nos testes são fictícios. Não há chamada ao serviço DataStore, publicação ou sessão real Studio/multicliente.
+O núcleo é um conjunto de ModuleScripts server-only com dependências explícitas. Nenhum código em Bootstrap, PlayerLifecycleService, cliente, RemoteEvent, configurações de loja ou dados reais foi alterado. Não chama `game:GetService("DataStoreService")`, `GetDataStore`, nem habilita acesso a API do Studio. O armazenamento de teste é exclusivamente em memória; identificadores, relógio, servidor, perfil e schema de personagem usados nos testes são fictícios. A execução no Studio ocorreu em um place local e isolado.
 
 ## 2. Arquivos e APIs
 
@@ -47,13 +47,17 @@ O service requer adaptador, envelope e dependências injetadas (clock monotonica
 
 - GitHub Actions [run 50326865220](https://github.com/foxcr4ft/GFRB/actions/runs/50326865220), job [155243981373](https://github.com/foxcr4ft/GFRB/actions/runs/50326865220/job/155243981373), commit `566918b62e6552b06059e8e99ec61b62e3d753d7`.
 - Execução concluída **success**. Logs do job confirmam: `[SUMMARY] 38 run, 38 passed, 0 failed`; 28 testes novos de persistência + 10 da Foundation 0.1. Compilação sintática Luau (15 arquivos) e `rojo build default.project.json --output "$RUNNER_TEMP/Aethermoor.rbxlx"` concluíram com sucesso.
-- Lune 0.11.1 e Rojo 7.7.1, instalados com verificação de SHA pelo workflow existente. Não foi executada análise estática completa de tipos, sessão Studio, teste em dispositivo, DataStore real, teste de carga ou sessão real multicliente.
+- Lune 0.11.1 e Rojo 7.7.1, instalados com verificação de SHA pelo workflow existente.
+- Execução no Roblox Studio 0.751.0.7511587, 18/12/2026 às 18:21:48 UTC, commit `7b3a999e3c92f2ebe3afe040ab3d977f1ac999f9`. O console do servidor registrou `[SUMMARY] 38 run, 38 passed, 0 failed, 0.009s`. Passaram 28 testes de persistência e 10 de regressão (2 ProjectConfig, 3 MapRegistry e 5 PlayerLifecycle).
+- A sessão ocorreu em um place local descartável (PlaceId e GameId iguais a 0), com 12 fontes conferidas contra o commit testado. O executor rodou no servidor em Play, com a execução automática do runner desativada e o Bootstrap fora do place. Os testes usaram apenas dados fictícios, armazenamento em memória e sinais de ciclo de vida simulados.
+- Permanecem fora do escopo a análise estática completa de tipos, testes em dispositivo, DataStore real, carga e sessões multicliente.
 - Cobertura: ausência vs falha; política padrão; isolamento entre contas, cache e cópias; agendamento limpo; dois proprietários, callback tardio, epoch/revisão, margem; respostas incertas e replay; limite de retries/orçamento/erros definitivos; metadados; versão/corrupção/owner; slots inválidos e duplicados; limites/ciclos/arrays; migração/rollback sintéticos; shutdown gate e release.
-- Reproduzir após checkout desta branch: `lune run tests/run.luau` e `rojo build default.project.json --output Aethermoor.rbxlx` em máquina com as versões acima. No Studio, se futuramente solicitado, habilitar apenas a execução do runner de unit tests em place descartável sem acesso a APIs e sem ligar a persistência real; os casos usam fake. Não executar testes em dados reais.
+- Para repetir a validação de CI, faça o checkout do commit indicado acima e execute `lune run tests/run.luau` e `rojo build default.project.json --output Aethermoor.rbxlx` com as versões indicadas.
+- Para repetir no Studio, monte um place local descartável com os ModuleScripts da suíte e suas dependências do commit indicado, mantendo o runner em `ServerStorage.UnitTest`. Mantenha o acesso às APIs desativado, o Bootstrap fora do place e a execução automática do runner desativada. Inicie Play e execute `require(game:GetService("ServerStorage").UnitTest.RunUnitTest)()` na barra de comandos do servidor.
 
 ## 5. Próximos passos (não executados)
 
-1. Revisar PR e executar os mesmos casos no Roblox Studio em lugar isolado; verificar wiring de módulos e eventualmente elaborar teste com múltiplos clientes descartáveis. Nenhuma publicação.
+1. Revisar a PR e a evidência da suíte isolada no Studio. Verificar a integração dos módulos e avaliar um teste multicliente em uma experiência DEV descartável.
 2. Especificar schema real de identidade/classes e regras pendentes de slot; integrar controlador HUB e PlayerLifecycle somente quando aprovados.
 3. Definir adaptador de serviço real exclusivo de experiência DEV, checagem de budgets, JSONEncode real, gerador GUID, agendamento/cancelamento e coordenação de shutdown; testar em ambiente descartável com identificadores sintéticos. Não configurar loja de produção.
 4. Delinear protocolo de transações entre chaves, rollback/backup/RTBF, retenção, monitoramento e validação de carga; não habilitar comércio antes da verificação dos requisitos.

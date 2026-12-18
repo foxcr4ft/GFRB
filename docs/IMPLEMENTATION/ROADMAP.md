@@ -58,8 +58,8 @@ Pendências reais: campos/limites/defaults e migrações por domínio, catálogo
 
 ## Resultado incremental — PR #9 (18/12/2026)
 
-- [Fundação isolada v0.2](PERSISTENCE_FOUNDATION_0_2.md): adaptador, envelope, sessão, autosave por tick, retry, migração sintética e fechamento testados em memória. PR aberta/não mesclada. [CI](https://github.com/foxcr4ft/GFRB/actions/runs/50326865220): 38/38 (28 novos + 10 anteriores); compilação Luau e build Rojo aprovados no commit registrado.
-- Próxima fatia: revisão e validação Studio isolada, depois contratos de identidade e slots, wiring em ambiente DEV descartável e validação de lifecycle/integração antes de dados reais. Não há DataStore real implementado/testado nem comércio habilitado.
+- [Fundação isolada v0.2](PERSISTENCE_FOUNDATION_0_2.md): adaptador, envelope, sessão, autosave por tick, retry, migração sintética e fechamento testados em memória. PR aberta/não mesclada. [CI](https://github.com/foxcr4ft/GFRB/actions/runs/50326865220): 38/38 (28 novos + 10 anteriores); compilação Luau e build Rojo aprovados no commit registrado. [Roblox Studio](PERSISTENCE_FOUNDATION_0_2.md#4-evidências-de-teste) em 18/12/2026: 38/38 com dados fictícios em um place isolado, commit `7b3a999e3c92f2ebe3afe040ab3d977f1ac999f9`.
+- Próxima fatia: revisão da PR, seguida pelos contratos de identidade e slots, integração em ambiente DEV descartável e validação do ciclo de vida antes de usar dados reais. DataStore real e comércio continuam fora desta entrega.
 
 ## Regra de avanço
 
