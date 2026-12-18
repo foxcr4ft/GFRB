@@ -1,5 +1,7 @@
 # Contrato Técnico de Dados do Personagem e Persistência — Aethermoor
 
+> Nota de arquivo (18/12/2026): proposta histórica v0.1, preservada sem promoção integral. Consulte o [Contrato v0.2](CHARACTER_DATA_PERSISTENCE_CONTRACT_0_2.md) para as decisões HP/MP aprovadas, regras prevalentes no seu escopo e pendências. O texto original abaixo conserva o estado de sua elaboração.
+
 **Versão:** 0.1  
 **Estado:** PROPOSTA TÉCNICA — NÃO APROVADA  
 **Etapa do roadmap:** 2 — Contrato de dados do personagem e persistência  
