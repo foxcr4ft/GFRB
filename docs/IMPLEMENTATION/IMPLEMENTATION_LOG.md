@@ -58,3 +58,31 @@ A baseline é uma consolidação a partir do histórico disponível. Ela não af
 - Studio: place Lua Etérea! (89394300657763), versão 0.748.0.7481526; place salvo no Team Create como versão 4, não publicado.
 - Ressalva: os testes de remoção e jogadores múltiplos usam sinais/jogadores simulados; não foi executada uma sessão live com múltiplos clientes.
 - Checklist e relatório atualizados. PR #2 permanece aberta e em draft, sem merge.
+
+
+## Integração das PRs e início da etapa 2 — 2026-11-23
+
+- PR #2 — Foundation 0.1: integrada à `main`; bootstrap, registro de mapas e ciclo básico de jogador validados.
+- PR #3 — recuperação documental: integrada à `main`; preserva proveniência e limites da recuperação.
+- PR #4 — Aethermoor Development Protocol: integrada à `main`; autonomia técnica com merge reservado ao usuário.
+- Próxima etapa: contrato técnico de dados do personagem e persistência, antes de qualquer DataStore.
+- Criada a proposta `docs/TECHNICAL/CHARACTER_DATA_PERSISTENCE_CONTRACT_0_1.md`, ainda não aprovada. DataStore não implementado.
+- Atualizados roadmap, README e estado da Foundation para refletir as integrações reais.
+
+
+## PR #5 — complementação da proposta de persistência — 2026-11-23
+
+- Criado `docs/TECHNICAL/CHARACTER_DATA_PERSISTENCE_TECHNICAL_BASELINE_0_1.md` como proposta técnica complementar, sem substituir documentos aprovados.
+- Registrada arquitetura candidata de registro agregado por conta (até três personagens), chave derivada no servidor, operações atômicas com `UpdateAsync()`, bloqueio de sessão com token/epoch, payload mínimo candidato, validação de tamanho, ambientes separados, salvamento, migração, falhas e matriz de testes.
+- Regras de slot 1/2/3 e exclusão permanente imediata foram preservadas; disponibilidade de slots é derivada dos personagens existentes e seus níveis.
+- Consultadas referências oficiais do Roblox Creator Hub para limites de DataStore, `UpdateAsync()`, budgets, acesso de Studio, session locking e `BindToClose()`.
+- Pendências de produto/documentação preservadas: fluxo detalhado do HUB, personalização visual adicional, catálogo de classes e semântica de nível, domínios finais do MVP, experiência em indisponibilidade, política de privacidade/retenção e textos integrais dos Documentos 12/13.
+- Nenhum código DataStore ou teste de persistência foi implementado/executado. PR #5 continua draft e não mesclada; merge reservado ao usuário.
+
+## PR #5 — consolidação do contrato v0.2 — 2026-12-18
+
+- Fonte: revisão dirigida à PR #5 com as 158 diretrizes recuperadas do Documento 04 na PR #8; decisões explícitas HP-01…HP-06 e MP-01…MP-05, seguidas de autorização de commit e merge pelo usuário.
+- Criado `docs/TECHNICAL/CHARACTER_DATA_PERSISTENCE_CONTRACT_0_2.md`: 11 decisões aprovadas, arquitetura híbrida, progressão e slots, domínios candidatos, transações, política de salvamento/sessão/recuperação, HUB, privacidade, adendos 12/13 e matriz de testes. Catálogo de classes, curva ilustrativa, nível 65 e defaults candidatos não foram promovidos a balanceamento definitivo/cap efetivo/schema final.
+- Atualizados README, roadmap, status, Decision Register e avisos nas duas propostas 0.1 para apontar à versão atual sem reescrever as decisões anteriores. Catálogo de documentos recuperados e arquivos de lore/registro territorial preservados.
+- Verificações documentais: IDs HP/MP e valores operacionais conferidos contra aprovações; referências, escopo e pendências revisados. Não houve alteração de código, acesso real ao DataStore, teste de persistência Luau/Studio ou publicação. Não declarar etapa 2 IMPLEMENTED/TESTED.
+- Limitações: Doc 04 parcial; Docs 12/13 sem texto integral; protocolo transacional detalhado, campos de gameplay, cap efetivo, calibração dos parâmetros, retenção/publicação e casos extremos de slots ainda dependem de especificação e validação. Merge desta PR documental expressamente autorizado; não é autorização geral para merges futuros ou gravação de dados reais.

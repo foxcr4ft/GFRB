@@ -1,7 +1,7 @@
 # Roadmap de Implementação — Aethermoor
 
-**Versão:** 1.0 (plano inicial de execução)  
-**Estado:** Plano de trabalho; a sequência pode ser ajustada por dependências técnicas.
+**Versão:** 1.2  
+**Estado:** Plano de execução atualizado após as aprovações de persistência HP/MP (18/12/2026).
 
 ## Princípios
 
@@ -11,45 +11,51 @@
 - Não codificar fórmulas ausentes por suposição.
 - Registrar cada entrega e teste no repositório.
 - Não declarar testes aprovados sem execução verificável.
+- Merge de PR exige autorização explícita do usuário; nenhuma autorização implícita ou geral.
 
 ## Etapas
 
-| Etapa | Escopo | Estado inicial |
+| Etapa | Escopo | Estado atual |
 |---|---|---|
-| 0 | Repositório, documentação-base e estrutura de projeto | IN_PROGRESS |
-| 1 | Fundação Roblox: bootstraps, configuração, serviços e registro de mapas | BACKLOG |
-| 2 | Contrato de dados do personagem e persistência | BLOCKED por especificação |
-| 3 | Personagem, progressão, classes e atributos | BLOCKED por regras/formulas |
+| 0 | Repositório, documentação-base e estrutura de projeto | IMPLEMENTED — PRs documentais #3 e #4 integradas |
+| 1 | Fundação Roblox: bootstraps, configuração, serviços e registro de mapas | IMPLEMENTED + TESTED — PR #2 integrada; 10/10 testes Luau, CI e build Rojo aprovados; validação Studio registrada |
+| 2 | Contrato de dados do personagem e persistência | SPEC IN PROGRESS — baseline v0.2 com 11 decisões HP/MP aprovadas; especificação/validação incremental; DataStore não implementado nem testado |
+| 3 | Personagem, progressão, classes e atributos | BLOCKED por regras/formulas aprovadas |
 | 4 | Combate, habilidades, inimigos e chefes | BLOCKED por especificação de combate |
 | 5 | Inventário, itens e equipamentos | BLOCKED por contratos e regras |
 | 6 | Mundo, interação, missões e recompensas | BLOCKED por escopo de conteúdo |
 | 7 | Sprites, profissões, coleta e fabricação | BLOCKED por parâmetros e contratos |
 | 8 | Economia e comércio | BLOCKED por regras econômicas |
 | 9 | Multiplayer, grupos, instâncias e guildas | BLOCKED por regras de grupo |
-| 10 | UI/UX e validação multiplataforma contínua | BACKLOG; iniciar protótipos em paralelo após contratos |
-| 11 | Segurança, desempenho, testes integrados e aceitação | BACKLOG |
+| 10 | UI/UX e validação multiplataforma contínua | BACKLOG; protótipos dependem de contratos e escopo |
+| 11 | Segurança, desempenho, testes integrados e aceitação | BACKLOG contínuo |
 | 12 | Preparação de publicação, monitoramento e rollback | BACKLOG |
 
-## Primeira entrega técnica planejada
+## Etapa 1 — resultado registrado
 
-A fundação técnica deve conter:
+A Foundation 0.1 foi integrada à `main` pela PR #2. A entrega contém configuração compartilhada, registro dos sete mapas, bootstraps de servidor/cliente e ciclo de vida básico de jogador.
 
-- Estrutura de pastas/serviços.
-- Configuração compartilhada.
-- Registro dos sete mapas.
-- Inicialização de servidor e cliente.
-- Ciclo de vida de sessão sem persistência prematura.
+Evidências registradas:
+- 10/10 testes Luau aprovados no Roblox Studio.
+- GitHub Actions: suíte Luau e build Rojo aprovados no commit validado.
+- Place salvo no Team Create, não publicado.
+- Testes com múltiplos jogadores e saída usam sinais simulados; não houve teste live com múltiplos clientes.
 
-## Próxima entrega recomendada
+A integração da Foundation não significa que persistência ou dados de personagem estejam implementados.
 
-Contrato de dados de personagem e persistência:
+## Etapa 2 — contrato v0.2 (PR #5)
 
-1. Esquema versionado.
-2. Campos e tipos.
-3. Defaults e validação.
-4. Estratégia de carregamento/salvamento.
-5. Tratamento de falhas e sessões concorrentes.
-6. Migração e recuperação.
-7. Testes e critérios de aceitação.
+As decisões HP-01…HP-06 e MP-01…MP-05 foram aprovadas individualmente pelo usuário em 18/12/2026. O [Contrato de Persistência v0.2](../TECHNICAL/CHARACTER_DATA_PERSISTENCE_CONTRACT_0_2.md) consolida seu escopo, parâmetros operacionais iniciais, requisitos EXP-06/ATTR-08/INV-12/TRADE-11 e critérios de testes. O contrato 0.1 e a baseline complementar 0.1 são propostas históricas.
 
-Não integrar DataStore improvisado antes de aprovar o contrato.
+Ordem incremental:
+1. Fundação: adaptador/mocks isolados, validação, envelope, lease/epoch, filas, erros, migrações e salvamento.
+2. HUB, identidade e slots; um inicial e adicionais nos níveis 25/80, regras de existência/exclusão, opções masculina/feminina. Casos extremos de slot pendentes conforme v0.2.
+3. Progressão por curva segmentada, classes/especializações, atributos, inventário/equipamentos conforme seus contratos; referência territorial 65, não cap definitivo.
+4. Economia e comércio: transações persistentes com reserva, decisão durável e recuperação idempotente; ativar somente após validar protocolo entre contas.
+5. Demais domínios conforme escopo do MVP, preservando evolução independente dos Sprites e profissões, IDs territoriais e multiplataforma.
+
+Pendências reais: campos/limites/defaults e migrações por domínio, catálogo/curva XP/nível máximo efetivo, personalização adicional, especificação de transações e testes, parâmetros operacionais calibrados, privacidade/retenção/publicação e textos integrais dos Documentos 12/13 (adendos autorizados, não substituição).
+
+## Regra de avanço
+
+A aprovação das direções HP e MP e o merge documental não equivalem a implementação, teste, validação de produção ou aprovação de todo o conteúdo de gameplay. São permitidos adaptadores e testes isolados de contratos definidos, sem gravar dados reais nem fixar comportamentos pendentes. A implementação persistente de cada domínio exige fonte, invariantes e critérios pertinentes resolvidos.

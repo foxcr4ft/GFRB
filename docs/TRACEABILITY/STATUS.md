@@ -60,3 +60,24 @@ Cada tarefa deve usar os estados:
 - DEFERRED — planejada para etapa posterior.
 
 Nunca usar IMPLEMENTED como sinônimo de TESTED.
+
+
+## 7. Estado de execução — atualização 2026-11-23
+
+- PR #2 — Foundation 0.1: MERGED; 10/10 testes Luau, GitHub Actions (testes e build Rojo) e validação Studio registrados.
+- PR #3 — Document Recovery 0.1: MERGED.
+- PR #4 — Aethermoor Development Protocol 0.1: MERGED.
+- Etapa 2 — contrato de dados e persistência: SPEC IN PROGRESS.
+- Proposta técnica 0.1 e Baseline Técnica Complementar 0.1 registradas na PR #5; ambas NÃO APROVADAS.
+- A baseline cobre proposta de registro agregado por conta, chave derivada no servidor, payload mínimo candidato, UpdateAsync, lease/fencing token, salvamento, migração, falhas, limites oficiais e matriz de testes.
+- DataStore: NÃO IMPLEMENTADO; nenhuma chamada real ao serviço foi adicionada.
+- Decisões de produto registradas na proposta: até três personagens por conta; um slot inicial, segundo liberado no nível 25 e terceiro no nível 80; cada slot adicional permanece disponível enquanto existir um personagem criado nele, mesmo que o personagem que atingiu o marco seja excluído; se o próprio ocupante for excluído, o slot volta a ficar bloqueado imediatamente até novo marco de nível; criação inicial masculina/feminina por classe; HUB para criação/seleção/exclusão; exclusão permanente imediata após seleção e confirmação.
+- Pendências de etapa 2: fluxo detalhado do HUB; personalização visual adicional; catálogo oficial de classes e semântica de nível; aprovação dos domínios persistentes do MVP; UX durante indisponibilidade prolongada; política de privacidade/retenção; confronto com os textos integrais dos Documentos 12 e 13, ainda não recuperados.
+
+## 8. Atualização — 2026-12-18 — PR #5
+
+- 11/11 soluções HP-01…06 e MP-01…05 APROVADAS (decisões de escopo/direção; parâmetros iniciais ajustáveis): [Contrato v0.2](../TECHNICAL/CHARACTER_DATA_PERSISTENCE_CONTRACT_0_2.md).
+- Doc 04: 158 diretrizes recuperadas e aprovadas; texto integral não recuperado. Documentos 12/13 continuam aprovados sem texto integral; elaboração de adendos autorizada, detalhes futuros não automaticamente aprovados.
+- Etapa 2: SPEC IN PROGRESS; domínio inicial, arquitetura híbrida, políticas de sessão/salvamento, HUB e proteção transacional especificados em baseline; campos candidatos e dependências explicitados.
+- DataStore: NÃO IMPLEMENTADO, NÃO TESTADO; matriz de testes planejada, nenhum teste real alegado. Nenhum código ou dado de produção alterado.
+- Seções anteriores são registros históricos datados. A versão vigente no escopo HP/MP é v0.2; ambas propostas 0.1 permanecem históricas. Não reabrir auditorias gerais. Merge documental autorizado expressamente pelo usuário.

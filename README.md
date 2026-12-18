@@ -12,6 +12,8 @@ Repositório oficial de documentação, decisões, implementação e histórico 
 - Plano de desenvolvimento: [Implementation Roadmap](docs/IMPLEMENTATION/ROADMAP.md)
 - Histórico de entregas: [Implementation Log](docs/IMPLEMENTATION/IMPLEMENTATION_LOG.md)
 - Fundação técnica 0.1: [Foundation 0.1](docs/IMPLEMENTATION/FOUNDATION_0_1.md)
+- Contrato de persistência v0.2: [Character Data and Persistence Contract 0.2](docs/TECHNICAL/CHARACTER_DATA_PERSISTENCE_CONTRACT_0_2.md) — HP-01…06 e MP-01…05 aprovados; pendências explícitas.
+- Histórico: [proposta 0.1](docs/TECHNICAL/CHARACTER_DATA_PERSISTENCE_CONTRACT_0_1.md) e [baseline complementar 0.1](docs/TECHNICAL/CHARACTER_DATA_PERSISTENCE_TECHNICAL_BASELINE_0_1.md).
 
 ## Regras de trabalho
 
@@ -23,14 +25,17 @@ Repositório oficial de documentação, decisões, implementação e histórico 
 6. O servidor Roblox é a autoridade nas operações críticas.
 7. Desenvolver em etapas pequenas, revisáveis e testáveis.
 8. Registrar cada entrega com arquivos alterados, objetivo, testes executados, resultado e limitações.
+9. Merge de Pull Request exige autorização explícita do usuário.
 
 ## Estado atual
 
 - Baseline documental integrada à `main`.
-- Auditorias documentais anteriores já realizadas; não repetir como etapa de rotina.
-- Desenvolvimento autorizado pelo usuário.
-- Fundação técnica 0.1 adicionada à branch `implementation/foundation-0.1`.
-- Código implementado no repositório; execução em Roblox Studio ainda pendente.
+- PR #3 (recuperação documental) e PR #4 (protocolo de desenvolvimento) integradas à `main`.
+- Foundation 0.1 integrada pela PR #2, validada em Studio e GitHub Actions.
+- Place de validação salvo no Team Create; experiência não publicada.
+- Documento 04: 158 diretrizes aprovadas recuperadas parcialmente pela PR #8; adendo de lore v0.4 incorporado, sem alterar o Registro Oficial de Mapas.
+- Etapa 2 em especificação incremental: 11 decisões HP/MP aprovadas e consolidadas no contrato v0.2 (PR #5); ainda há pendências de campos, catálogos, escopo, balanceamento, transações, validação e recuperação integral dos Documentos 12/13.
+- DataStore não implementado nem testado; esta entrega é documental e não autoriza gravação real ou publicação.
 - O catálogo de documentos distingue textos aprovados recuperados de textos ainda não recuperados integralmente.
 
 ## Estrutura
