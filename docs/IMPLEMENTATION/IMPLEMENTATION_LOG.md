@@ -86,3 +86,10 @@ A baseline é uma consolidação a partir do histórico disponível. Ela não af
 - Atualizados README, roadmap, status, Decision Register e avisos nas duas propostas 0.1 para apontar à versão atual sem reescrever as decisões anteriores. Catálogo de documentos recuperados e arquivos de lore/registro territorial preservados.
 - Verificações documentais: IDs HP/MP e valores operacionais conferidos contra aprovações; referências, escopo e pendências revisados. Não houve alteração de código, acesso real ao DataStore, teste de persistência Luau/Studio ou publicação. Não declarar etapa 2 IMPLEMENTED/TESTED.
 - Limitações: Doc 04 parcial; Docs 12/13 sem texto integral; protocolo transacional detalhado, campos de gameplay, cap efetivo, calibração dos parâmetros, retenção/publicação e casos extremos de slots ainda dependem de especificação e validação. Merge desta PR documental expressamente autorizado; não é autorização geral para merges futuros ou gravação de dados reais.
+
+## Fundação de persistência 0.2 — PR #9 — 2026-12-18
+
+- Branch `implementation/persistence-foundation-0.2` baseada no merge da PR #5; entrega incremental autorizada pelo usuário, **sem dados reais**. Detalhes, decisões provisórias e comandos em [registro da fundação de persistência 0.2](PERSISTENCE_FOUNDATION_0_2.md).
+- Adicionados Envelope, UpdateAdapter e SessionService server-only, 28 casos sintéticos e integração aos runners existentes. Validação estrutural, versionamento, lease/fencing, retry/replay, buffer, renovação, fechamento e gate de shutdown isolados; sem wiring real no bootstrap.
+- Evidência: [GitHub Actions run 50326865220](https://github.com/foxcr4ft/GFRB/actions/runs/50326865220), commit `566918b62e6552b06059e8e99ec61b62e3d753d7` — 38/38 testes, 28 novos + 10 de regressão, compilação Luau e build Rojo aprovados. Sem Studio real, análise estática completa, DataStore real, carga ou multicliente live.
+- Limites técnicos/lastOperationId são provisórios; não define schema de gameplay, slots/HUB ou comércio. Integração segura em experiência descartável, adendos/pendências v0.2 e calibração permanecem. PR #9 aberta; merge reservado ao usuário.
