@@ -1,6 +1,6 @@
 # Roadmap de Implementação — Aethermoor
 
-**Versão:** 1.2  
+**Versão:** 1.3  
 **Estado:** Plano de execução atualizado após as aprovações de persistência HP/MP (18/12/2026).
 
 ## Princípios
@@ -19,7 +19,7 @@
 |---|---|---|
 | 0 | Repositório, documentação-base e estrutura de projeto | IMPLEMENTED — PRs documentais #3 e #4 integradas |
 | 1 | Fundação Roblox: bootstraps, configuração, serviços e registro de mapas | IMPLEMENTED + TESTED — PR #2 integrada; 10/10 testes Luau, CI e build Rojo aprovados; validação Studio registrada |
-| 2 | Contrato de dados do personagem e persistência | SPEC IN PROGRESS — baseline v0.2 com 11 decisões HP/MP aprovadas; especificação/validação incremental; DataStore não implementado nem testado |
+| 2 | Contrato de dados do personagem e persistência | IN_PROGRESS — baseline v0.2 aprovada; núcleo isolado da persistência implementado e testado na PR #9; integração DataStore real permanece pendente |
 | 3 | Personagem, progressão, classes e atributos | BLOCKED por regras/formulas aprovadas |
 | 4 | Combate, habilidades, inimigos e chefes | BLOCKED por especificação de combate |
 | 5 | Inventário, itens e equipamentos | BLOCKED por contratos e regras |
@@ -55,6 +55,11 @@ Ordem incremental:
 5. Demais domínios conforme escopo do MVP, preservando evolução independente dos Sprites e profissões, IDs territoriais e multiplataforma.
 
 Pendências reais: campos/limites/defaults e migrações por domínio, catálogo/curva XP/nível máximo efetivo, personalização adicional, especificação de transações e testes, parâmetros operacionais calibrados, privacidade/retenção/publicação e textos integrais dos Documentos 12/13 (adendos autorizados, não substituição).
+
+## Resultado incremental — PR #9 (18/12/2026)
+
+- [Fundação isolada v0.2](PERSISTENCE_FOUNDATION_0_2.md): adaptador, envelope, sessão, autosave por tick, retry, migração sintética e fechamento testados em memória. PR aberta/não mesclada. [CI](https://github.com/foxcr4ft/GFRB/actions/runs/50326865220): 38/38 (28 novos + 10 anteriores); compilação Luau e build Rojo aprovados no commit registrado. [Roblox Studio](PERSISTENCE_FOUNDATION_0_2.md#4-evidências-de-teste) em 18/12/2026: 38/38 com dados fictícios em um place isolado, commit `7b3a999e3c92f2ebe3afe040ab3d977f1ac999f9`.
+- Próxima fatia: revisão da PR, seguida pelos contratos de identidade e slots, integração em ambiente DEV descartável e validação do ciclo de vida antes de usar dados reais. DataStore real e comércio continuam fora desta entrega.
 
 ## Regra de avanço
 
