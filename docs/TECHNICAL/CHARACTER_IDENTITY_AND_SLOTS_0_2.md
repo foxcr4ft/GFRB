@@ -1,6 +1,6 @@
 # Aethermoor — Contrato de identidade e slots de personagem v0.2
 
-**Estado** — Especificação para revisão. Consolida as regras aprovadas da v0.2 e detalha uma interface para implementação isolada. Os casos de produto pendentes estão na seção 5.
+**Estado** — Implementação isolada validada no Roblox Studio na PR #10. As decisões de produto da seção 5 foram confirmadas em 18/12/2026.
 
 **Fontes** — [Contrato de persistência v0.2](CHARACTER_DATA_PERSISTENCE_CONTRACT_0_2.md), em especial HP-01, HP-03, HP-06, MP-02, MP-04 e as seções 3, 4 e 6. A [fundação isolada](../IMPLEMENTATION/PERSISTENCE_FOUNDATION_0_2.md) fornece o envelope e a sessão. As duas propostas 0.1 são referências históricas para o conflito descrito abaixo.
 
@@ -26,8 +26,8 @@ Os estados públicos do HUB são **ocupado**, **disponível** e **bloqueado**. A
 | Slot | Ocupado | Vazio |
 | --- | --- | --- |
 | 1 | Continua selecionável sob sessão válida. | Disponível. É o único disponível numa conta nova. |
-| 2 | O ocupante permanece selecionável mesmo após a exclusão do personagem que liberou esse slot. | Marco de nível 25 ou superior. Sem personagem ativo elegível, fica bloqueado. A reabertura após excluir o próprio ocupante com outro personagem já elegível depende da seção 5. |
-| 3 | O ocupante permanece selecionável mesmo após a exclusão do personagem que liberou esse slot. | Marco de nível 80 ou superior. Sem personagem ativo elegível, fica bloqueado. A reabertura após excluir o próprio ocupante com outro personagem já elegível depende da seção 5. |
+| 2 | O ocupante permanece selecionável mesmo após a exclusão do personagem que liberou esse slot. | Marco de nível 25 ou superior. Sem personagem ativo elegível, fica bloqueado. Se outro personagem ativo já cumprir o marco, o slot reabre imediatamente após a exclusão do ocupante. |
+| 3 | O ocupante permanece selecionável mesmo após a exclusão do personagem que liberou esse slot. | Marco de nível 80 ou superior. Sem personagem ativo elegível, fica bloqueado. Se outro personagem ativo já cumprir o marco, o slot reabre imediatamente após a exclusão do ocupante. O slot 2 pode estar vazio. |
 
 O cálculo usa o nível de personagens ativos da mesma conta. Cruzar um marco habilita a criação elegível durante o fluxo aprovado, sem conceder um direito permanente por ter atingido o nível no passado. Cap efetivo abaixo de 80 mantém a liberação do terceiro slot indisponível enquanto não houver progressão correspondente. Não há requisito de região ou chefe. Uma mudança de elegibilidade por progressão deve ser confirmada antes de o HUB oferecer criação com base no novo nível.
 
@@ -47,17 +47,23 @@ A unidade de mudança é o agregado da conta. Uma intenção ainda não confirma
 | --- | --- |
 | Conta nova, erro de carga e registro inválido | Conta nova com índice vazio e apenas slot 1 disponível. Erro ou corrupção bloqueiam as ações e preservam o registro original. |
 | Identidade, propriedade e integridade | ID de outra conta e ID antigo de ocupante são rejeitados. Slots repetidos, fora de 1–3 ou quarto personagem invalidam o candidato. Recriar no mesmo slot gera outro ID. |
-| Limiares de nível | 24 não abre o slot 2 e 25/26 abrem em estado inicial aplicável. 79 não abre o slot 3 e 80/81 abrem em estado inicial aplicável. Nível de Sprite e profissão não altera o resultado. |
+| Limiares de nível | 24 não abre o slot 2 e 25/26 abrem em estado inicial aplicável. 79 não abre o slot 3 e 80/81 abrem em estado inicial aplicável. O slot 3 aceita criação com o slot 2 vazio. Nível de Sprite e profissão não altera o resultado. |
 | Exclusão de quem liberou o slot | Slot adicional ocupado continua selecionável. Se estiver vazio e não sobrar personagem elegível, fica bloqueado. |
-| Exclusão do ocupante adicional | Sem outro personagem elegível, bloqueia. Com outro já elegível, exercitar as duas interpretações da seção 5 em fixtures distintas e aguardar decisão para selecionar a regra. |
+| Exclusão do ocupante adicional | Sem outro personagem elegível, bloqueia. Com outro já elegível, reabre imediatamente. |
 | Criação simultânea e exclusão desatualizada | Duas criações disputando o mesmo slot resultam em uma única ocupação. Uma exclusão com revisão ou ID anterior não remove o novo ocupante. |
 | Resposta perdida e perda de sessão | Reconciliar o mesmo ID sem duplicar criação ou reaplicar exclusão. Uma sessão antiga não confirma uma mutação após perder o lease. |
 
-Os casos acima são critérios para a próxima implementação. Esta revisão documental não executa testes. Use identidades, catálogo, relógio, IDs e armazenamento fictícios. A implementação isolada deve ser exercitável sem ligar o módulo ao Bootstrap, ao HUB em execução ou ao DataStore real.
+## 5. Decisões de produto aprovadas
 
-## 5. Decisões de produto pendentes
+Em 18/12/2026, o usuário confirmou as duas regras na conversa da PR #10.
 
-1. **Reabertura quando já há outro personagem no nível exigido.** O [Contrato 0.1](CHARACTER_DATA_PERSISTENCE_CONTRACT_0_1.md) descreve bloqueio imediato ao excluir o ocupante adicional, seguido de um novo marco. A [Baseline Complementar 0.1](CHARACTER_DATA_PERSISTENCE_TECHNICAL_BASELINE_0_1.md) descreve recálculo pelo nível atual dos personagens restantes. A v0.2 preservou esse conflito. Exemplo para decisão. Ao excluir o ocupante do slot 2 e manter outro personagem no nível 30, o slot reabre de imediato ou exige um novo marco? A mesma decisão vale para o slot 3 e o nível 80. Se a regra escolhida exigir novo marco, especificar qual evento conta antes de definir o estado persistido necessário.
-2. **Ordem de ocupação dos adicionais.** A v0.2 propõe independência como candidata. Decidir se um personagem nível 80 pode criar diretamente no slot 3 com o slot 2 vazio. A posição de um personagem já existente é preservada em qualquer interpretação.
+1. O slot adicional vazio reabre imediatamente se outro personagem ativo já atingiu o nível exigido. O cálculo usa o estado atual, sem exigir um novo marco. Essa decisão resolve a divergência das propostas 0.1.
+2. A elegibilidade dos slots adicionais é independente. O slot 3 pode ser ocupado com o slot 2 vazio. A posição de personagens existentes é preservada.
 
-O contrato não fixa uma política final para esses dois casos. O catálogo oficial, as migrações e a integração com ciclo de vida, HUB e armazenamento seguem em entregas próprias.
+## 6. Interface isolada e evidência
+
+- `CharacterSlots.characterPolicy(isAppearanceAllowed)` é injetada no envelope. O registro isolado guarda `slotIndex`, `classId`, `presentation` (`Masculine` ou `Feminine`) e `level`. O nível inicial 1 é o valor técnico candidato usado nesta fatia. O servidor fornece catálogo, predicado de exclusão e alocador de IDs. O alocador deve emitir IDs globalmente únicos, inclusive após exclusão.
+- `list`, `select` e `previewDelete` usam o agregado confirmado. A seleção só resolve enquanto o personagem existir sob a mesma sessão e epoch. A prévia de exclusão devolve personagem, revisão e disponibilidade resultante. O predicado de exclusão bloqueia ações incompatíveis.
+- `create` e `delete` recebem a revisão exibida e devolvem um recibo de `SessionService.commitPayload` quando a operação é aceita. `status()` indica `PENDING`, `CONFIRMED` ou `REJECTED`. `retry()` reconcilia a mesma operação e respeita a janela de recuperação. Tick e fechamento também podem reconciliar esse recibo. Mudanças já preparadas para autosave precisam ser confirmadas antes de uma mutação crítica.
+- Roblox Studio 0.751.0.7511598, servidor em Play de um place descartável (PlaceId e GameId 0), com 14 novos casos e dados fictícios. O console registrou `[SUMMARY] 53 run, 53 passed, 0 failed, 0.024s`. O Bootstrap estava ausente e o runner automático desativado. O runner foi invocado no servidor.
+- A UI do HUB, o vínculo ao ciclo de vida do jogador, o catálogo oficial, as migrações e a validação de integração em DEV são entregas posteriores.

@@ -100,3 +100,7 @@ Origem: aprovações individuais expressas do usuário na conversa de revisão d
 | MP-05 | Indisponibilidade segura, esperar inicialmente 30 s, preservar perfis e bloquear mutações inseguras | APROVADO — parâmetros iniciais |
 
 As pendências OPEN-001…019 continuam conforme seu escopo, com OPEN-015/016 parcialmente especificadas. Não são aprovados por inferência os valores ilustrativos de XP, nomes/IDs finais, cap efetivo, schema completo, retenção definitiva, regras de gameplay ou lista DATA-01…12 em bloco. Nenhuma implementação/teste é declarada. As aprovações históricas dos Documentos 12/13 são preservadas, sem recuperação integral.
+
+## Identidade e slots v0.2 — complementos de MP-04 (18/12/2026)
+
+O slot adicional vazio reabre imediatamente se outro personagem ativo da conta já atingiu o marco. O slot 3 pode ser ocupado com o slot 2 vazio. O usuário confirmou as duas regras na conversa da PR #10. Os marcos 25 e 80 e as posições dos ocupantes existentes permanecem válidos. [Contrato e evidência](TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md).

@@ -131,6 +131,11 @@ function SessionService.new(adapter: any, envelope: any, options: any)
     end
 
     local function fail(handle: any, reason: string): (boolean, string)
+        local receipt = if handle.pending then handle.pending.receipt else nil
+        if receipt then
+            receipt.state = "REJECTED"
+            receipt.reason = reason
+        end
         handle.pending = nil
         handle.lastError = reason
         if reason == "LOCK_LOST" or reason == "REVISION_CONFLICT" or reason == "OP_EXPIRED" then
@@ -169,6 +174,7 @@ function SessionService.new(adapter: any, envelope: any, options: any)
         if not owns(record, handle, op.expectedEpoch, now()) then return fail(handle, "LOCK_LOST") end
         handle.record = record
         handle.payload = envelope.checkedPayload(record.payload, handle.owner)
+        if op.receipt then op.receipt.state = "CONFIRMED" end
         handle.dirty = false
         handle.pending = nil
         handle.lastError = nil
@@ -287,20 +293,55 @@ function SessionService.new(adapter: any, envelope: any, options: any)
         return envelope.checkedCopy(handle.record, owner)
     end
 
+    local function checkedCandidate(handle: any, payload: any): (any?, string?)
+        local copy, reason = envelope.checkedPayload(payload, handle.owner)
+        if not copy then return nil, reason end
+        -- Include envelope overhead when validating a replacement payload.
+        local candidate = envelope.checkedCopy(handle.record, handle.owner)
+        candidate.payload = copy
+        local valid, why = envelope.validate(candidate, handle.owner)
+        if not valid then return nil, why end
+        return copy, nil
+    end
+
     function service.stagePayload(owner: number, payload: any): (boolean, string?)
         local handle = handles[owner]
         if not handle or not canStage(handle) then return false, "NOT_READY" end
-        local copy, reason = envelope.checkedPayload(payload, owner)
+        local copy, reason = checkedCandidate(handle, payload)
         if not copy then return false, reason end
-        -- Validate a complete candidate before buffering it, including envelope overhead.
-        local candidate = envelope.checkedCopy(handle.record, owner)
-        candidate.payload = copy
-        local valid, why = envelope.validate(candidate, owner)
-        if not valid then return false, why end
         handle.payload = copy
         handle.dirty = true
         handle.state = "SAVE_PENDING"
         return true, nil
+    end
+
+    -- Critical mutations have a private candidate and a receipt tied to one write.
+    -- Autosave and close can reconcile the same pending write through the normal path.
+    function service.commitPayload(owner: number, expectedRevision: number, payload: any): (any?, string?)
+        local handle = handles[owner]
+        if not handle or not canStage(handle) or handle.dirty then return nil, "NOT_READY" end
+        if handle.record.revision ~= expectedRevision then return nil, "REVISION_CONFLICT" end
+        local copy, reason = checkedCandidate(handle, payload)
+        if not copy then return nil, reason end
+
+        local operation = makeOperation(handle, "SAVE")
+        operation.snapshot = copy
+        local outcome: { state: string, reason: string? } = { state = "PENDING" }
+        operation.receipt = outcome
+        handle.pending = operation
+
+        local function status(): (string, string?)
+            if outcome.state == "PENDING" then return outcome.state, handle.lastError end
+            return outcome.state, outcome.reason
+        end
+
+        local function retry(): (string, string?)
+            if handle.pending == operation and shutdownDeadline == nil then execute(handle) end
+            return status()
+        end
+
+        execute(handle)
+        return table.freeze({ status = status, retry = retry }), nil
     end
 
     function service.save(owner: number): (boolean, string?)

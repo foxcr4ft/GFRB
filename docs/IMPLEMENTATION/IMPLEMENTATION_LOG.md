@@ -105,3 +105,9 @@ A baseline é uma consolidação a partir do histórico disponível. Ela não af
 - [Contrato de identidade e slots](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md) documenta o agregado por conta, identidade estável, estados dos três slots e operações do HUB sob revisão e sessão válidas.
 - Registradas a divergência após excluir o ocupante adicional e a proposta de independência dos slots. Os critérios de aceitação cobrem esses casos com dados fictícios, sem fixar a política final.
 - Entrega documental. Nenhum código executável alterado e nenhuma execução nova em Studio ou CI alegada para esta etapa.
+
+### Implementação isolada da PR #10
+
+- Decisões confirmadas pelo usuário em 18/12/2026. O slot adicional vazio reabre imediatamente se outro personagem ativo da conta já atingiu o marco. O slot 3 pode ser ocupado com o slot 2 vazio.
+- Adicionados CharacterSlots e recibos para mudanças críticas via SessionService. Os runners Lune e Studio compartilham os novos casos.
+- Roblox Studio 0.751.0.7511598, servidor em Play de um place descartável (PlaceId e GameId 0), com 14 novos casos e dados fictícios. O console registrou `[SUMMARY] 53 run, 53 passed, 0 failed, 0.024s`. [Escopo da implementação](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md#6-interface-isolada-e-evidência).

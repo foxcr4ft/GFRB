@@ -19,7 +19,7 @@
 |---|---|---|
 | 0 | Repositório, documentação-base e estrutura de projeto | IMPLEMENTED — PRs documentais #3 e #4 integradas |
 | 1 | Fundação Roblox: bootstraps, configuração, serviços e registro de mapas | IMPLEMENTED + TESTED — PR #2 integrada; 10/10 testes Luau, CI e build Rojo aprovados; validação Studio registrada |
-| 2 | Contrato de dados do personagem e persistência | IN_PROGRESS — baseline v0.2 aprovada; núcleo isolado da persistência implementado e testado na PR #9; integração DataStore real permanece pendente |
+| 2 | Contrato de dados do personagem e persistência | IN_PROGRESS — fundação isolada na PR #9, identidade e slots implementados e testados em memória na PR #10; integração DataStore real pendente |
 | 3 | Personagem, progressão, classes e atributos | BLOCKED por regras/formulas aprovadas |
 | 4 | Combate, habilidades, inimigos e chefes | BLOCKED por especificação de combate |
 | 5 | Inventário, itens e equipamentos | BLOCKED por contratos e regras |
@@ -49,7 +49,7 @@ As decisões HP-01…HP-06 e MP-01…MP-05 foram aprovadas individualmente pelo 
 
 Ordem incremental:
 1. Fundação: adaptador/mocks isolados, validação, envelope, lease/epoch, filas, erros, migrações e salvamento.
-2. HUB, identidade e slots; um inicial e adicionais nos níveis 25/80, regras de existência/exclusão, opções masculina/feminina. Casos extremos de slot pendentes conforme v0.2.
+2. HUB, identidade e slots; um inicial e adicionais nos níveis 25/80, regras de existência/exclusão, opções masculina/feminina. Recálculo pelos personagens ativos e slot 3 independente do slot 2, conforme PR #10.
 3. Progressão por curva segmentada, classes/especializações, atributos, inventário/equipamentos conforme seus contratos; referência territorial 65, não cap definitivo.
 4. Economia e comércio: transações persistentes com reserva, decisão durável e recuperação idempotente; ativar somente após validar protocolo entre contas.
 5. Demais domínios conforme escopo do MVP, preservando evolução independente dos Sprites e profissões, IDs territoriais e multiplataforma.
@@ -59,7 +59,7 @@ Pendências reais: campos/limites/defaults e migrações por domínio, catálogo
 ## Resultado incremental — PR #9 (18/12/2026)
 
 - [Fundação isolada v0.2](PERSISTENCE_FOUNDATION_0_2.md) integrada à main pela PR #9. A suíte final de 39 casos passou no [GitHub Actions](https://github.com/foxcr4ft/GFRB/actions/runs/50361466376/job/155364335734) e no [Roblox Studio](PERSISTENCE_FOUNDATION_0_2.md#regressão-de-recuperação-de-resposta-incerta), com armazenamento fictício em memória. [Merge](https://github.com/foxcr4ft/GFRB/commit/11af6bc4e1f02374bf98df2f721735568e2aff61).
-- [Contrato de identidade e slots](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md) em revisão documental. A próxima implementação pode exercitar o fluxo em memória e manter os casos de produto pendentes explícitos. Integração em DEV descartável e validação do ciclo de vida são etapas posteriores.
+- [Identidade e slots](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md) implementados na PR #10. A suíte isolada passou 53/53 no Roblox Studio. UI do HUB, integração em DEV descartável e validação do ciclo de vida são etapas posteriores.
 
 ## Regra de avanço
 

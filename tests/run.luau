@@ -21,6 +21,7 @@ local modules = {
     ProjectConfig = require("../src/ReplicatedStorage/Shared/ProjectConfig"),
     MapRegistry = require("../src/ReplicatedStorage/Shared/MapRegistry"),
     PlayerLifecycleService = require("../src/ServerScriptService/Services/PlayerLifecycleService"),
+    PersistenceCharacterSlots = require("../src/ServerScriptService/Services/Persistence/CharacterSlots"),
     PersistenceEnvelope = require("../src/ServerScriptService/Services/Persistence/Envelope"),
     PersistenceUpdateAdapter = require("../src/ServerScriptService/Services/Persistence/UpdateAdapter"),
     PersistenceSessionService = require("../src/ServerScriptService/Services/Persistence/SessionService"),
@@ -58,6 +59,7 @@ for _, caseName in ipairs({
     "MapRegistry_Test",
     "PlayerLifecycleService_Test",
     "PersistenceFoundation_Test",
+    "CharacterSlots_Test",
 }) do
     local caseModule = require("./roblox/UnitTest/Cases/" .. caseName)
     local context = { expect = expect, modules = modules }
