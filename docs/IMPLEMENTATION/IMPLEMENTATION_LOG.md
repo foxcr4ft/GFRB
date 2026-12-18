@@ -94,3 +94,8 @@ A baseline é uma consolidação a partir do histórico disponível. Ela não af
 - Evidência: [GitHub Actions run 50326865220](https://github.com/foxcr4ft/GFRB/actions/runs/50326865220), commit `566918b62e6552b06059e8e99ec61b62e3d753d7` — 38/38 testes, 28 novos + 10 de regressão, compilação Luau e build Rojo aprovados.
 - Validação local em Roblox Studio 0.751.0.7511587, 18/12/2026 às 18:21:48 UTC, commit `7b3a999e3c92f2ebe3afe040ab3d977f1ac999f9`. O console registrou `[SUMMARY] 38 run, 38 passed, 0 failed, 0.009s`. A suíte usou dados fictícios e armazenamento em memória. [Método e escopo da validação](PERSISTENCE_FOUNDATION_0_2.md#4-evidências-de-teste).
 - Limites técnicos/lastOperationId são provisórios; não define schema de gameplay, slots/HUB ou comércio. Integração segura em experiência descartável, adendos/pendências v0.2 e calibração permanecem. PR #9 aberta; merge reservado ao usuário.
+
+### Correção de reconciliação na PR #9 — 2026-12-18
+
+- O serviço mantém a operação pendente se uma tentativa anterior tiver resposta incerta e a tentativa seguinte for rejeitada antes de consultar o registro. Após o intervalo de recuperação, a reconciliação reutiliza o mesmo ID e confirma a aquisição já gravada sem avançar a revisão nem renovar a concessão.
+- Validação no Roblox Studio com dados fictícios. Antes da correção, o novo caso falhou como esperado. Após a correção, o console registrou `[SUMMARY] 39 run, 39 passed, 0 failed, 0.010s`. [Detalhes da regressão](PERSISTENCE_FOUNDATION_0_2.md#regressão-de-recuperação-de-resposta-incerta).

@@ -254,6 +254,31 @@ return function(t)
         expect.equal(f.a.getState(OWNER), "READY")
     end)
 
+    -- A rejection of a retry cannot resolve the outcome of the earlier write.
+    t.test("definitive retry rejection preserves an unconfirmed acquisition", function()
+        local f = fixture()
+        f.store.failures = { "after", "definitive" }
+
+        local ok, reason = f.a.open(OWNER)
+        assertResult(ok, reason, "UNKNOWN_OPERATION")
+        expect.equal(f.store.calls, 2)
+        local committed = f.store.data[KEY]
+        expect.falsy(f.a.getSnapshot(OWNER))
+        ok, reason = f.a.open(OWNER)
+        assertResult(ok, reason, "RETRY_DEFERRED")
+        expect.equal(f.store.calls, 2)
+
+        f.clock.at += 30
+        expect.truthy(f.a.open(OWNER))
+        local snapshot = f.a.getSnapshot(OWNER)
+        expect.equal(f.store.calls, 3)
+        expect.equal(f.a.getState(OWNER), "READY")
+        expect.equal(snapshot.lastOperationId, committed.lastOperationId)
+        expect.equal(snapshot.session.sessionToken, committed.session.sessionToken)
+        expect.equal(snapshot.session.lockEpoch, 1)
+        expect.equal(snapshot.revision, 1)
+    end)
+
     t.test("replayed callback and unknown save do not repeat payload or revision", function()
         local f = fixture()
         f.store.failures = { "repeat" }

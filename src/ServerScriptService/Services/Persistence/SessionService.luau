@@ -194,11 +194,20 @@ function SessionService.new(adapter: any, envelope: any, options: any)
                 if op.kind == "ACQUIRE" and now() >= op.expiresAt then
                     return fail(handle, "OP_EXPIRED")
                 end
+                local previousOutcomeUnknown = op.outcomeUnknown
+                -- A thrown adapter call can also leave a committed write unconfirmed.
+                op.outcomeUnknown = true
                 local response = adapter.update(handle.key, function(raw: any)
                     return transform(handle, op, raw)
                 end)
                 if response.status == "CONFIRMED" then return confirm(handle, op, response.value) end
-                if response.status == "CANCELLED" then return fail(handle, response.reason) end
+                if response.status == "CANCELLED" then
+                    -- A rejection before the callback only settles this attempt.
+                    if previousOutcomeUnknown and response.reason == "DEFINITIVE_ERROR" then
+                        return false, "UNKNOWN_OPERATION"
+                    end
+                    return fail(handle, response.reason)
+                end
                 if response.status ~= "UNKNOWN" then return fail(handle, "INVALID_ADAPTER_RESPONSE") end
                 if attempt < attempts then
                     local base = 2 ^ (attempt - 1)

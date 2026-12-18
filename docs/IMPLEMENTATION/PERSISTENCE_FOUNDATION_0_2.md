@@ -55,6 +55,13 @@ O service requer adaptador, envelope e dependências injetadas (clock monotonica
 - Para repetir a validação de CI, faça o checkout do commit indicado acima e execute `lune run tests/run.luau` e `rojo build default.project.json --output Aethermoor.rbxlx` com as versões indicadas.
 - Para repetir no Studio, monte um place local descartável com os ModuleScripts da suíte e suas dependências do commit indicado, mantendo o runner em `ServerStorage.UnitTest`. Mantenha o acesso às APIs desativado, o Bootstrap fora do place e a execução automática do runner desativada. Inicie Play e execute `require(game:GetService("ServerStorage").UnitTest.RunUnitTest)()` na barra de comandos do servidor.
 
+### Regressão de recuperação de resposta incerta
+
+O serviço mantém a operação pendente se uma tentativa anterior tiver resposta incerta e a tentativa seguinte for rejeitada antes de consultar o registro. Após o intervalo de recuperação, a reconciliação reutiliza o mesmo ID e confirma a aquisição já gravada sem avançar a revisão nem renovar a concessão.
+
+- No Roblox Studio 0.751.0.7511598, em 18/12/2026, o novo caso reproduziu a falha antes da correção (38 aprovados e 1 falha, com `DEFINITIVE_ERROR` no lugar de `UNKNOWN_OPERATION`). Depois da correção, passaram os 29 casos de persistência e os 10 casos existentes. O console registrou `[SUMMARY] 39 run, 39 passed, 0 failed, 0.010s`.
+- O runner foi executado no servidor em Play no mesmo place local descartável (PlaceId e GameId iguais a 0), com dados fictícios e armazenamento em memória. As fontes do módulo corrigido e do teste foram conferidas com o conteúdo desta revisão.
+
 ## 5. Próximos passos (não executados)
 
 1. Revisar a PR e a evidência da suíte isolada no Studio. Verificar a integração dos módulos e avaliar um teste multicliente em uma experiência DEV descartável.
