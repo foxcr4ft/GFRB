@@ -81,3 +81,10 @@ Nunca usar IMPLEMENTED como sinônimo de TESTED.
 - Etapa 2: SPEC IN PROGRESS; domínio inicial, arquitetura híbrida, políticas de sessão/salvamento, HUB e proteção transacional especificados em baseline; campos candidatos e dependências explicitados.
 - DataStore: NÃO IMPLEMENTADO, NÃO TESTADO; matriz de testes planejada, nenhum teste real alegado. Nenhum código ou dado de produção alterado.
 - Seções anteriores são registros históricos datados. A versão vigente no escopo HP/MP é v0.2; ambas propostas 0.1 permanecem históricas. Não reabrir auditorias gerais. Merge documental autorizado expressamente pelo usuário.
+
+## 9. Fundação de persistência 0.2 — 18/12/2026 — PR #9
+
+- HP-03/HP-06/MP-01/02/03/05: núcleo isolado implementado na branch, não mesclado, verificado com fake UpdateAsync. [Registro técnico](../IMPLEMENTATION/PERSISTENCE_FOUNDATION_0_2.md).
+- TESTED (escopo **isolado**, commit `566918b62e6552b06059e8e99ec61b62e3d753d7`): [run 50326865220](https://github.com/foxcr4ft/GFRB/actions/runs/50326865220), 38/38 casos (28 novos + 10 anteriores), compilação Luau + build Rojo. Não equivale a validação Studio/DataStore real/integrada.
+- Etapa 2: IN_PROGRESS; nenhuma ligação ao bootstrap, acesso de produção ou uso de dados reais. Dados de gameplay, HUB/slots, transações distribuídas, migrações reais, teste de carga, integração descartável, shutdown coordenado e documentos 12/13 ainda pendentes conforme v0.2.
+- Nenhum merge executado nesta etapa. Seções anteriores descrevem estados históricos.
