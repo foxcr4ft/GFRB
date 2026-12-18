@@ -59,7 +59,7 @@ Pendências reais: campos/limites/defaults e migrações por domínio, catálogo
 ## Resultado incremental — PR #9 (18/12/2026)
 
 - [Fundação isolada v0.2](PERSISTENCE_FOUNDATION_0_2.md) integrada à main pela PR #9. A suíte final de 39 casos passou no [GitHub Actions](https://github.com/foxcr4ft/GFRB/actions/runs/50361466376/job/155364335734) e no [Roblox Studio](PERSISTENCE_FOUNDATION_0_2.md#regressão-de-recuperação-de-resposta-incerta), com armazenamento fictício em memória. [Merge](https://github.com/foxcr4ft/GFRB/commit/11af6bc4e1f02374bf98df2f721735568e2aff61).
-- [Identidade e slots](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md) implementados na PR #10. A suíte isolada passou 55/55 no Roblox Studio, incluindo confirmação tardia e reconciliação de exclusão após expiração. UI do HUB, integração em DEV descartável e validação do ciclo de vida são etapas posteriores.
+- [Identidade e slots](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md) implementados na PR #10. A suíte isolada passou 56/56 no Roblox Studio, incluindo o recibo indeterminado após troca de sessão. UI do HUB, integração em DEV descartável e validação do ciclo de vida são etapas posteriores.
 
 ## Regra de avanço
 

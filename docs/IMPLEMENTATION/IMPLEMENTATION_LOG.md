@@ -121,3 +121,8 @@ A baseline é uma consolidação a partir do histórico disponível. Ela não af
 
 - Na reconciliação de uma mutação crítica, o adaptador cancela a atualização ao encontrar a gravação anterior com o mesmo ID de operação, revisão esperada, token e epoch. O recibo confirma o registro observado sem regravar. Se a concessão venceu, a sessão continua bloqueada em `LOCK_LOST`.
 - No Roblox Studio, o novo caso falhou antes da correção e passou depois. Suíte local com dados fictícios: `[SUMMARY] 55 run, 55 passed, 0 failed, 0.017s`. [Cenário e evidência](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md#resposta-perdida-e-reconciliação-após-expiração).
+
+### Recibo indeterminado após troca de sessão na PR #10
+
+- Se uma mutação crítica teve resposta incerta e outra sessão assumiu a conta, o recibo passa a `INDETERMINATE` quando a revisão posterior já não permite determinar se a operação anterior foi gravada. A sessão antiga fica em `LOCK_LOST`, e o recibo terminal não faz novas tentativas nem altera o registro atual.
+- No Studio, a regressão falhou antes da correção e passou depois. Suíte local com dados fictícios: `[SUMMARY] 56 run, 56 passed, 0 failed, 0.022s`. [Cenário e evidência](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md#resultado-indeterminado-após-troca-de-sessão).

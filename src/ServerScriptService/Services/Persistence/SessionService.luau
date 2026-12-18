@@ -73,7 +73,7 @@ function SessionService.new(adapter: any, envelope: any, options: any)
         return matchesSession(record, handle, epoch) and expiresAt ~= nil and expiresAt > at
     end
 
-    local function transform(handle: any, op: any, raw: any): (any?, string?, any?)
+    local function transform(handle: any, op: any, raw: any, previousOutcomeUnknown: boolean?): (any?, string?, any?)
         -- Time is sampled again for safety if UpdateAsync's callback is delayed/replayed.
         -- Generated IDs, update timestamp, expiry target and snapshot are fixed per operation.
         local at = now()
@@ -118,6 +118,13 @@ function SessionService.new(adapter: any, envelope: any, options: any)
             -- Missing/corrupt data or a mismatched/expired lease cannot be repaired
             -- by overwriting it with a cached or default payload.
             if not current or not owns(current, handle, op.expectedEpoch, at) then
+                -- A later lease can replace the operation marker. If more than the
+                -- acquisition was recorded, the earlier ambiguous write may have committed.
+                if current and op.receipt and previousOutcomeUnknown
+                    and current.session.lockEpoch > op.expectedEpoch
+                    and current.revision > op.expectedRevision + 1 then
+                    return nil, "OUTCOME_INDETERMINATE"
+                end
                 return nil, "LOCK_LOST"
             end
             if current.revision ~= op.expectedRevision then return nil, "REVISION_CONFLICT" end
@@ -141,13 +148,14 @@ function SessionService.new(adapter: any, envelope: any, options: any)
 
     local function fail(handle: any, reason: string): (boolean, string)
         local receipt = if handle.pending then handle.pending.receipt else nil
+        local indeterminate = reason == "OUTCOME_INDETERMINATE"
         if receipt then
-            receipt.state = "REJECTED"
+            receipt.state = if indeterminate then "INDETERMINATE" else "REJECTED"
             receipt.reason = reason
         end
         handle.pending = nil
         handle.lastError = reason
-        if reason == "LOCK_LOST" or reason == "REVISION_CONFLICT" or reason == "OP_EXPIRED" then
+        if indeterminate or reason == "LOCK_LOST" or reason == "REVISION_CONFLICT" or reason == "OP_EXPIRED" then
             handle.state = "LOCK_LOST"
         else
             handle.state = "FAILED"
@@ -223,7 +231,7 @@ function SessionService.new(adapter: any, envelope: any, options: any)
                 -- A thrown adapter call can also leave a committed write unconfirmed.
                 op.outcomeUnknown = true
                 local response = adapter.update(handle.key, function(raw: any)
-                    return transform(handle, op, raw)
+                    return transform(handle, op, raw, previousOutcomeUnknown)
                 end)
                 if response.status == "CONFIRMED" then return confirm(handle, op, response.value) end
                 if response.status == "CANCELLED" then

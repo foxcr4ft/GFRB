@@ -375,6 +375,39 @@ return function(t)
         expect.equal(newHub.list(OWNER).slots[2].state, "AVAILABLE")
     end)
 
+    -- A newer lease can replace the marker without revealing the fate of the old delete.
+    t.test("lease takeover leaves a lost delete receipt indeterminate", function()
+        local f = fixture()
+        expect.truthy(f.session.open(OWNER))
+        setLevel(f, create(f, 1), 25)
+        local id = create(f, 2)
+        local revision = f.hub.previewDelete(OWNER, id).revision
+        f.store.faults = { "after", "before", "before", "before", "before" }
+
+        local receipt = f.hub.delete(OWNER, revision, id)
+        expect.equal(receipt.status(), "PENDING")
+        expect.equal(f.store.data[KEY].payload.characters[id], nil)
+        f.advance(181)
+
+        local newSession, newHub = f.server("synthetic-server-b")
+        expect.truthy(newSession.open(OWNER))
+        local newerRecord = f.store.data[KEY]
+        expect.equal(newerRecord.revision, revision + 2)
+        local calls, writes = f.store.calls, f.store.writes
+
+        local state, reason = receipt.retry()
+        expect.equal(state, "INDETERMINATE")
+        expect.equal(reason, "OUTCOME_INDETERMINATE")
+        expect.equal(f.store.calls, calls + 1)
+        expect.equal(f.store.writes, writes)
+        expect.equal(f.store.data[KEY], newerRecord)
+        expect.equal(receipt.retry(), "INDETERMINATE")
+        expect.equal(f.store.calls, calls + 1)
+        expect.equal(f.session.getState(OWNER), "LOCK_LOST")
+        expect.falsy(f.hub.list(OWNER))
+        expect.equal(newHub.list(OWNER).slots[2].state, "AVAILABLE")
+    end)
+
     -- A different server can take over an expired lease without receiving the old candidate.
     t.test("expired session cannot commit a deferred critical change", function()
         local f = fixture()
