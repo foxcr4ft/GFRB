@@ -78,3 +78,11 @@ A baseline é uma consolidação a partir do histórico disponível. Ela não af
 - Consultadas referências oficiais do Roblox Creator Hub para limites de DataStore, `UpdateAsync()`, budgets, acesso de Studio, session locking e `BindToClose()`.
 - Pendências de produto/documentação preservadas: fluxo detalhado do HUB, personalização visual adicional, catálogo de classes e semântica de nível, domínios finais do MVP, experiência em indisponibilidade, política de privacidade/retenção e textos integrais dos Documentos 12/13.
 - Nenhum código DataStore ou teste de persistência foi implementado/executado. PR #5 continua draft e não mesclada; merge reservado ao usuário.
+
+## PR #5 — consolidação do contrato v0.2 — 2026-12-18
+
+- Fonte: revisão dirigida à PR #5 com as 158 diretrizes recuperadas do Documento 04 na PR #8; decisões explícitas HP-01…HP-06 e MP-01…MP-05, seguidas de autorização de commit e merge pelo usuário.
+- Criado `docs/TECHNICAL/CHARACTER_DATA_PERSISTENCE_CONTRACT_0_2.md`: 11 decisões aprovadas, arquitetura híbrida, progressão e slots, domínios candidatos, transações, política de salvamento/sessão/recuperação, HUB, privacidade, adendos 12/13 e matriz de testes. Catálogo de classes, curva ilustrativa, nível 65 e defaults candidatos não foram promovidos a balanceamento definitivo/cap efetivo/schema final.
+- Atualizados README, roadmap, status, Decision Register e avisos nas duas propostas 0.1 para apontar à versão atual sem reescrever as decisões anteriores. Catálogo de documentos recuperados e arquivos de lore/registro territorial preservados.
+- Verificações documentais: IDs HP/MP e valores operacionais conferidos contra aprovações; referências, escopo e pendências revisados. Não houve alteração de código, acesso real ao DataStore, teste de persistência Luau/Studio ou publicação. Não declarar etapa 2 IMPLEMENTED/TESTED.
+- Limitações: Doc 04 parcial; Docs 12/13 sem texto integral; protocolo transacional detalhado, campos de gameplay, cap efetivo, calibração dos parâmetros, retenção/publicação e casos extremos de slots ainda dependem de especificação e validação. Merge desta PR documental expressamente autorizado; não é autorização geral para merges futuros ou gravação de dados reais.
