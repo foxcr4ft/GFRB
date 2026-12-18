@@ -1,5 +1,7 @@
 # Baseline Técnica Complementar — Dados e Persistência 0.1
 
+> Nota de arquivo (18/12/2026): proposta histórica v0.1, preservada sem promoção integral. Consulte o [Contrato v0.2](CHARACTER_DATA_PERSISTENCE_CONTRACT_0_2.md) para as decisões HP/MP aprovadas, regras prevalentes no seu escopo e pendências. O texto original abaixo conserva o estado de sua elaboração.
+
 **Estado:** PROPOSTA TÉCNICA COMPLEMENTAR — NÃO APROVADA  
 **Relacionamento:** complementa, não substitui, `CHARACTER_DATA_PERSISTENCE_CONTRACT_0_1.md`  
 **Escopo:** fechar decisões de arquitetura reversíveis e registrar limites oficiais da plataforma antes da implementação.
