@@ -99,3 +99,9 @@ A baseline é uma consolidação a partir do histórico disponível. Ela não af
 
 - O serviço mantém a operação pendente se uma tentativa anterior tiver resposta incerta e a tentativa seguinte for rejeitada antes de consultar o registro. Após o intervalo de recuperação, a reconciliação reutiliza o mesmo ID e confirma a aquisição já gravada sem avançar a revisão nem renovar a concessão.
 - Validação no Roblox Studio com dados fictícios. Antes da correção, o novo caso falhou como esperado. Após a correção, o console registrou `[SUMMARY] 39 run, 39 passed, 0 failed, 0.010s`. [Detalhes da regressão](PERSISTENCE_FOUNDATION_0_2.md#regressão-de-recuperação-de-resposta-incerta).
+
+## Identidade e slots de personagem v0.2 — 18/12/2026
+
+- [Contrato de identidade e slots](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md) documenta o agregado por conta, identidade estável, estados dos três slots e operações do HUB sob revisão e sessão válidas.
+- Registradas a divergência após excluir o ocupante adicional e a proposta de independência dos slots. Os critérios de aceitação cobrem esses casos com dados fictícios, sem fixar a política final.
+- Entrega documental. Nenhum código executável alterado e nenhuma execução nova em Studio ou CI alegada para esta etapa.

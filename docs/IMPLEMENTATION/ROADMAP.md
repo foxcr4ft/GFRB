@@ -58,8 +58,8 @@ Pendências reais: campos/limites/defaults e migrações por domínio, catálogo
 
 ## Resultado incremental — PR #9 (18/12/2026)
 
-- [Fundação isolada v0.2](PERSISTENCE_FOUNDATION_0_2.md): adaptador, envelope, sessão, autosave por tick, retry, migração sintética e fechamento testados em memória. PR aberta/não mesclada. [CI](https://github.com/foxcr4ft/GFRB/actions/runs/50326865220): 38/38 (28 novos + 10 anteriores); compilação Luau e build Rojo aprovados no commit registrado. [Roblox Studio](PERSISTENCE_FOUNDATION_0_2.md#4-evidências-de-teste) em 18/12/2026: 38/38 com dados fictícios em um place isolado, commit `7b3a999e3c92f2ebe3afe040ab3d977f1ac999f9`.
-- Próxima fatia: revisão da PR, seguida pelos contratos de identidade e slots, integração em ambiente DEV descartável e validação do ciclo de vida antes de usar dados reais. DataStore real e comércio continuam fora desta entrega.
+- [Fundação isolada v0.2](PERSISTENCE_FOUNDATION_0_2.md) integrada à main pela PR #9. A suíte final de 39 casos passou no [GitHub Actions](https://github.com/foxcr4ft/GFRB/actions/runs/50361466376/job/155364335734) e no [Roblox Studio](PERSISTENCE_FOUNDATION_0_2.md#regressão-de-recuperação-de-resposta-incerta), com armazenamento fictício em memória. [Merge](https://github.com/foxcr4ft/GFRB/commit/11af6bc4e1f02374bf98df2f721735568e2aff61).
+- [Contrato de identidade e slots](../TECHNICAL/CHARACTER_IDENTITY_AND_SLOTS_0_2.md) em revisão documental. A próxima implementação pode exercitar o fluxo em memória e manter os casos de produto pendentes explícitos. Integração em DEV descartável e validação do ciclo de vida são etapas posteriores.
 
 ## Regra de avanço
 

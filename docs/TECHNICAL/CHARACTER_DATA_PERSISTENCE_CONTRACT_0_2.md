@@ -74,6 +74,8 @@ Campos iniciais candidatos para testes isolados: level inteiro positivo (1), xpI
 
 ## 4. HUB e slots (MP-04)
 
+O [contrato de identidade e slots v0.2](CHARACTER_IDENTITY_AND_SLOTS_0_2.md) detalha o índice por conta, as invariantes e os cenários de aceitação. As decisões pendentes da seção 4 continuam explícitas no detalhamento.
+
 - Ao entrar, carregar e validar conta/bloqueio antes do HUB; apresentar slots ocupados, disponíveis ou bloqueados (níveis 25/80 visíveis). Controles utilizáveis por mouse/teclado, toque, tablet e gamepad; foco e confirmações acessíveis, sem depender de hover.
 - Criação: escolher slot vazio elegível → classe → apresentação masculina/feminina → confirmar → servidor valida/cria de forma atômica → HUB após confirmação persistente. Seleção: servidor revalida personagem e sessão → entrar no mundo. Não é obrigatório persistir a seleção da sessão. Personalização avançada não decidida.
 - Até 3 personagens por conta, slot 1 inicial, slot 2 a partir do nível 25 e slot 3 a partir do nível 80 do personagem. Se o personagem que abriu um slot é excluído enquanto nele existe outro personagem, esse slot ocupado continua válido; sem ocupante nem personagem elegível, o adicional é bloqueado. Não há direito permanente por nível atingido no passado. O v0.1 contém formulações divergentes sobre exclusão do próprio ocupante quando outro personagem ainda satisfaz o marco; a baseline candidata recalcula pelo estado atual e propõe slots independentes. Não tratar esse caso extremo como aprovação autônoma de DATA-09: explicitar/validar a interpretação antes de fixar o comportamento de produção.
